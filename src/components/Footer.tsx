@@ -11,25 +11,23 @@ export const Footer: React.FC = () => {
   const labels = UI_LABELS[language].footer;
   const navLabels = UI_LABELS[language].nav;
   const [policyModal, setPolicyModal] = useState<PolicyType>(null);
+  const { primaryColor, accentColor } = config.theme;
 
   return (
-    <footer
-      className="border-t border-slate-800 text-slate-300"
-      style={{ backgroundColor: config.theme.primaryColor }}
-    >
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative text-white/80" style={{ backgroundColor: primaryColor }}>
+      <div className="h-1 w-full" style={{ background: `linear-gradient(90deg, ${accentColor}, transparent)` }} />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <BrandLogo inverted />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
-              {t(config.about.intro)}
-            </p>
-            <div className="mt-5 flex items-center gap-3">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">{t(config.about.intro)}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={config.contact.facebookUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-bold text-white hover:bg-white/20"
+                className="sr-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold text-white transition hover:bg-white/20"
               >
                 <Facebook className="h-4 w-4" />
                 <span>Facebook</span>
@@ -37,7 +35,7 @@ export const Footer: React.FC = () => {
               <button
                 type="button"
                 onClick={openAdminPortal}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3.5 py-2 text-xs font-bold text-sky-200 hover:bg-white/20"
+                className="sr-glass inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold text-white/80 transition hover:bg-white/20"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span>{labels.customizeHint}</span>
@@ -46,41 +44,29 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Quick Links
-            </h4>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <a href="#services" className="hover:text-white">
-                  {navLabels.services}
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-white">
-                  {navLabels.about}
-                </a>
-              </li>
-              <li>
-                <a href="#news" className="hover:text-white">
-                  {navLabels.news}
-                </a>
-              </li>
-              <li>
-                <a href="#branches" className="hover:text-white">
-                  {navLabels.branches}
-                </a>
-              </li>
+            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">Quick Links</h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {[
+                { href: '#services', label: navLabels.services },
+                { href: '#about', label: navLabels.about },
+                { href: '#news', label: navLabels.news },
+                { href: '#branches', label: navLabels.branches },
+              ].map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className="transition hover:text-white">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div className="md:col-span-4">
-            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">
-              Branch Hotlines
-            </h4>
-            <ul className="mt-3 space-y-2 text-sm">
+            <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-white">Branch Hotlines</h4>
+            <ul className="mt-4 space-y-2.5 text-sm">
               {config.branches.map((b) => (
-                <li key={b.id} className="flex justify-between gap-2">
-                  <span className="text-slate-300">{t(b.name)}</span>
+                <li key={b.id} className="flex justify-between gap-2 border-b border-white/10 pb-2">
+                  <span className="text-white/70">{t(b.name)}</span>
                   <a
                     href={`tel:${b.phone.replace(/\s+/g, '')}`}
                     className="font-semibold text-white hover:underline"
@@ -93,7 +79,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/15 pt-6 text-xs text-white/55 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {config.theme.brandName}. {labels.rights}
           </p>
@@ -113,11 +99,11 @@ export const Footer: React.FC = () => {
 
       {policyModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
           onClick={() => setPolicyModal(null)}
         >
           <div
-            className="sl-card-radius relative max-w-lg bg-white p-6 text-slate-800 shadow-2xl"
+            className="relative max-w-lg rounded-[28px] bg-white p-7 text-slate-800 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
