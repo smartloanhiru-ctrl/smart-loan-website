@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_SITE_CONFIG } from '../config/defaultSiteConfig';
 import type { AdminAccount, Language, LocalizedText, SiteConfig } from '../types/site';
 
-const CONFIG_STORAGE_KEY = 'smartloan_site_config_v4';
+const CONFIG_STORAGE_KEY = 'smartloan_site_config_v5';
 const LANG_STORAGE_KEY = 'smartloan_lang_v1';
 const SESSION_STORAGE_KEY = 'smartloan_admin_session_v1';
 
@@ -91,13 +91,50 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     const root = document.documentElement;
-    const { primaryColor, accentColor, secondaryAccent, surfaceColor, headingFont, bodyFont, borderRadius } =
-      config.theme;
+    const {
+      primaryColor,
+      accentColor,
+      secondaryAccent,
+      surfaceColor,
+      headingFont,
+      bodyFont,
+      borderRadius,
+    } = config.theme;
 
-    root.style.setProperty('--sl-primary', primaryColor);
-    root.style.setProperty('--sl-accent', accentColor);
-    root.style.setProperty('--sl-secondary', secondaryAccent);
-    root.style.setProperty('--sl-surface', surfaceColor);
+    const effectivePrimary = primaryColor || '#1D4ED8';
+    const effectiveAccent = accentColor || '#0284C7';
+    const effectiveSecondary = secondaryAccent || '#7E22CE';
+    const effectiveSurface = '#FFFFFF';
+
+    root.style.setProperty('--sl-primary', effectivePrimary);
+    root.style.setProperty('--sl-accent', effectiveAccent);
+    root.style.setProperty('--sl-secondary', effectiveSecondary);
+    root.style.setProperty('--sl-surface', effectiveSurface);
+    root.style.setProperty('--sl-bg-white', '#FFFFFF');
+    root.style.setProperty('--sl-bg-soft', surfaceColor || '#F8FAFC');
+
+    // 1. Royal Blue gradient
+    root.style.setProperty(
+      '--sl-grad-blue',
+      'linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #38BDF8 100%)'
+    );
+    // 2. Deep Purple gradient
+    root.style.setProperty(
+      '--sl-grad-purple',
+      'linear-gradient(135deg, #1E1B4B 0%, #6D28D9 55%, #C084FC 100%)'
+    );
+    // 5. Blue-Magenta Fusion gradient
+    root.style.setProperty(
+      '--sl-grad-fusion',
+      'linear-gradient(135deg, #172554 0%, #7E22CE 55%, #F0ABFC 100%)'
+    );
+    // 3. Subtle Rose Pink accent
+    root.style.setProperty('--sl-accent-pink', '#DB2777');
+    root.style.setProperty(
+      '--sl-grad-pink',
+      'linear-gradient(135deg, #9D174D 0%, #DB2777 60%, #F472B6 100%)'
+    );
+
     root.style.setProperty(
       '--sl-font-heading',
       `'${headingFont}', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif`
