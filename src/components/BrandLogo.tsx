@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 
 export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => {
@@ -13,25 +13,42 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
     showBrandTextWithLogo,
   } = config.theme;
 
-  const animClass = animateLogo ? 'sl-logo-animate' : '';
+  const [imgFailed, setImgFailed] = useState(false);
 
-  if (logoDataUrl) {
+  // Use uploaded logoDataUrl if present, otherwise load /logo.png from the public/ folder
+  const publicLogoSrc = `${import.meta.env.BASE_URL || '/'}logo.png`;
+  const activeLogoSrc = logoDataUrl || publicLogoSrc;
+
+  // Enable animation by default unless explicitly turned off, and always animate when using the custom PNG logo
+  const shouldAnimate = animateLogo !== false || !logoDataUrl;
+  const animClass = shouldAnimate ? 'sl-logo-animate' : '';
+
+  if (activeLogoSrc && !imgFailed) {
     return (
       <div className="flex items-center gap-2.5 min-w-0">
         <img
-          src={logoDataUrl}
+          src={activeLogoSrc}
           alt={brandName}
+          onError={() => setImgFailed(true)}
           className={`h-10 w-auto max-w-[170px] object-contain rounded-md sm:h-11 ${animClass} ${
             inverted ? 'bg-white/95 px-2 py-1' : ''
           }`}
         />
         {showBrandTextWithLogo && (
           <div className="leading-tight">
-            <div className={`font-heading font-extrabold tracking-tight text-lg ${inverted ? 'text-white' : 'text-slate-900'}`}>
+            <div
+              className={`font-heading font-extrabold tracking-tight text-lg ${
+                inverted ? 'text-white' : 'text-slate-900'
+              }`}
+            >
               {brandName}
             </div>
             {taglineSinhala && (
-              <div className={`text-[10px] font-medium ${inverted ? 'text-slate-300' : 'text-slate-500'}`}>
+              <div
+                className={`text-[10px] font-medium ${
+                  inverted ? 'text-slate-300' : 'text-slate-500'
+                }`}
+              >
                 {taglineSinhala}
               </div>
             )}
@@ -53,7 +70,14 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
         className={`h-6 w-9 shrink-0 sm:h-7 sm:w-11 ${animClass}`}
       >
         <defs>
-          <linearGradient id="sl-infinity-grad" x1="4" y1="26" x2="84" y2="26" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="sl-infinity-grad"
+            x1="4"
+            y1="26"
+            x2="84"
+            y2="26"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop offset="0%" stopColor={accentColor} />
             <stop offset="55%" stopColor="#38bdf8" />
             <stop offset="100%" stopColor={secondaryAccent} />
@@ -68,13 +92,19 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
         />
       </svg>
       <div className="leading-none">
-        <div className={`font-heading font-extrabold tracking-tight text-lg sm:text-xl ${inverted ? 'text-white' : 'text-slate-900'}`}>
+        <div
+          className={`font-heading font-extrabold tracking-tight text-lg sm:text-xl ${
+            inverted ? 'text-white' : 'text-slate-900'
+          }`}
+        >
           {brandName}
         </div>
         {taglineSinhala && (
           <div
             className="mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
-            style={{ background: `linear-gradient(90deg, ${accentColor}, ${secondaryAccent})` }}
+            style={{
+              background: `linear-gradient(90deg, ${accentColor}, ${secondaryAccent})`,
+            }}
           >
             {taglineSinhala}
           </div>
