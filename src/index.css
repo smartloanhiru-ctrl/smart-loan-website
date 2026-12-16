@@ -190,6 +190,75 @@ h1, h2, h3, h4, .font-heading {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Hero Showcase: Big 3D "SMART LOAN" Text (Left) + Horizontal 3D Spin Logo (Right)
+   ========================================================================== */
+
+@keyframes sl-logo-spin-big {
+  0% {
+    transform: perspective(900px) rotateY(0deg) scale(1);
+    filter: drop-shadow(0 8px 20px rgba(29, 78, 216, 0.24));
+  }
+  50% {
+    transform: perspective(900px) rotateY(180deg) scale(1.04);
+    filter: drop-shadow(0 14px 28px rgba(126, 34, 206, 0.34));
+  }
+  100% {
+    transform: perspective(900px) rotateY(360deg) scale(1);
+    filter: drop-shadow(0 8px 20px rgba(29, 78, 216, 0.24));
+  }
+}
+
+.sl-logo-spin-big {
+  animation: sl-logo-spin-big 7s linear infinite;
+  transform-origin: center center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.sl-logo-spin-big:hover {
+  animation-duration: 3s;
+  filter: drop-shadow(0 16px 32px rgba(219, 39, 119, 0.32));
+}
+
+.sl-title-3d {
+  font-family: var(--sl-font-heading);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  background-image: var(--sl-grad-fusion);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 2px 0 #1e1b4b)
+    drop-shadow(0 4px 0 #0f172a)
+    drop-shadow(0 10px 18px rgba(29, 78, 216, 0.25));
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.sl-title-3d:hover {
+  transform: translateY(-2px) scale(1.015);
+  filter:
+    drop-shadow(0 3px 0 #1e1b4b)
+    drop-shadow(0 6px 0 #0f172a)
+    drop-shadow(0 14px 24px rgba(126, 34, 206, 0.32));
+}
+
+.sl-logo-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(29, 78, 216, 0.12) 0%,
+    rgba(126, 34, 206, 0.08) 55%,
+    rgba(255, 255, 255, 0) 75%
+  );
+}
+
 /* Logo float & hover animation */
 @keyframes sl-logo-float {
   0%, 100% {
@@ -237,70 +306,4 @@ input[type='range'].sl-slider::-webkit-slider-thumb {
 
 input[type='range'].sl-slider::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-}/* ==========================================================================
-   Hero Showcase: Big 3D "SMART LOAN" Text (Left) + Big Spinning Logo (Right)
-   ========================================================================== */
-
-@keyframes sl-logo-spin-big {
-  0% {
-    transform: rotate(0deg) scale(1);
-    filter: drop-shadow(0 8px 20px rgba(29, 78, 216, 0.24));
-  }
-  50% {
-    transform: rotate(180deg) scale(1.04);
-    filter: drop-shadow(0 14px 28px rgba(126, 34, 206, 0.34));
-  }
-  100% {
-    transform: rotate(360deg) scale(1);
-    filter: drop-shadow(0 8px 20px rgba(29, 78, 216, 0.24));
-  }
-}
-
-.sl-logo-spin-big {
-  animation: sl-logo-spin-big 9s linear infinite;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-.sl-logo-spin-big:hover {
-  animation-duration: 3.5s;
-  filter: drop-shadow(0 16px 32px rgba(219, 39, 119, 0.32));
-}
-
-.sl-title-3d {
-  font-family: var(--sl-font-heading);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  background-image: var(--sl-grad-fusion);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter:
-    drop-shadow(0 2px 0 #1e1b4b)
-    drop-shadow(0 4px 0 #0f172a)
-    drop-shadow(0 10px 18px rgba(29, 78, 216, 0.25));
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-
-.sl-title-3d:hover {
-  transform: translateY(-2px) scale(1.015);
-  filter:
-    drop-shadow(0 3px 0 #1e1b4b)
-    drop-shadow(0 6px 0 #0f172a)
-    drop-shadow(0 14px 24px rgba(126, 34, 206, 0.32));
-}
-
-.sl-logo-stage {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle,
-    rgba(29, 78, 216, 0.12) 0%,
-    rgba(126, 34, 206, 0.08) 55%,
-    rgba(255, 255, 255, 0) 75%
-  );
 }
