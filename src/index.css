@@ -1,10 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --sl-primary: #0b1f3b;
-  --sl-accent: #0ea5e9;
-  --sl-secondary: #d946ef;
-  --sl-surface: #f8fafc;
+  /* Core palette */
+  --sl-primary: #1d4ed8;
+  --sl-accent: #0284c7;
+  --sl-secondary: #7e22ce;
+  --sl-surface: #ffffff;
+  --sl-bg-white: #ffffff;
+  --sl-bg-soft: #f8fafc;
+
+  /* 1. Royal Blue (#0F172A -> #1D4ED8 -> #38BDF8) */
+  --sl-grad-blue: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%);
+
+  /* 2. Deep Purple (#1E1B4B -> #6D28D9 -> #C084FC) */
+  --sl-grad-purple: linear-gradient(135deg, #1e1b4b 0%, #6d28d9 55%, #c084fc 100%);
+
+  /* 5. Blue-Magenta Fusion (#172554 -> #7E22CE -> #F0ABFC) */
+  --sl-grad-fusion: linear-gradient(135deg, #172554 0%, #7e22ce 55%, #f0abfc 100%);
+
+  /* 3. Subtle Rose Pink accent (#9D174D -> #DB2777 -> #F472B6) */
+  --sl-accent-pink: #db2777;
+  --sl-grad-pink: linear-gradient(135deg, #9d174d 0%, #db2777 60%, #f472b6 100%);
+
+  /* Typography & shape */
   --sl-font-heading: 'Outfit', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
   --sl-font-body: 'Plus Jakarta Sans', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
   --sl-radius: 1rem;
@@ -17,7 +35,7 @@ html {
 
 body {
   font-family: var(--sl-font-body);
-  background-color: var(--sl-surface);
+  background-color: #ffffff;
   color: #0f172a;
   overflow-x: hidden;
 }
@@ -30,14 +48,42 @@ h1, h2, h3, h4, .font-heading {
   border-radius: var(--sl-radius);
 }
 
+/* White surface & gradient helpers (1 / 2 / 5 + subtle 3) */
+.sl-surface-white {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+}
+
+.sl-grad-blue {
+  background-image: var(--sl-grad-blue);
+  color: #ffffff;
+}
+
+.sl-grad-purple {
+  background-image: var(--sl-grad-purple);
+  color: #ffffff;
+}
+
+.sl-grad-fusion {
+  background-image: var(--sl-grad-fusion);
+  color: #ffffff;
+}
+
+.sl-accent-rose {
+  background-image: var(--sl-grad-pink);
+  color: #ffffff;
+}
+
+/* Logo float & hover animation */
 @keyframes sl-logo-float {
   0%, 100% {
     transform: translateY(0px) scale(1);
-    filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.25));
+    filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.22));
   }
   50% {
     transform: translateY(-2.5px) scale(1.035);
-    filter: drop-shadow(0 6px 14px rgba(29, 78, 216, 0.4));
+    filter: drop-shadow(0 6px 14px rgba(126, 34, 206, 0.35));
   }
 }
 
@@ -48,7 +94,7 @@ h1, h2, h3, h4, .font-heading {
 
 .sl-logo-animate:hover {
   transform: scale(1.06);
-  filter: drop-shadow(0 6px 16px rgba(14, 165, 233, 0.55));
+  filter: drop-shadow(0 6px 16px rgba(219, 39, 119, 0.32));
 }
 
 /* Custom range slider for LKR calculator */
@@ -67,9 +113,9 @@ input[type='range'].sl-slider::-webkit-slider-thumb {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--sl-accent);
+  background: var(--sl-grad-blue);
   border: 3px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(11, 31, 59, 0.28);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
