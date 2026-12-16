@@ -15,11 +15,11 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
 
   const [imgFailed, setImgFailed] = useState(false);
 
-  // Use uploaded logoDataUrl if present, otherwise load /logo.png from the public/ folder
-  const publicLogoSrc = `${import.meta.env.BASE_URL || '/'}logo.png`;
+  const baseUrl = ((import.meta as any).env?.BASE_URL as string) || '/';
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  const publicLogoSrc = `${normalizedBase}logo.png`;
   const activeLogoSrc = logoDataUrl || publicLogoSrc;
 
-  // Enable animation by default unless explicitly turned off, and always animate when using the custom PNG logo
   const shouldAnimate = animateLogo !== false || !logoDataUrl;
   const animClass = shouldAnimate ? 'sl-logo-animate' : '';
 
