@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { useSite } from '../context/SiteContext';
 
+function getLogoPath(): string {
+  const path = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const match = path.match(/^(\/[^/]+)\//);
+  const base = match && match[1] !== '/src' ? `${match[1]}/` : '/';
+  return `${base}logo.png`;
+}
+
 export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => {
   const { config } = useSite();
   const {
@@ -15,11 +22,7 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
 
   const [imgFailed, setImgFailed] = useState(false);
 
-  const baseUrl = ((import.meta as any).env?.BASE_URL as string) || '/';
-  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  const publicLogoSrc = `${normalizedBase}logo.png`;
-  const activeLogoSrc = logoDataUrl || publicLogoSrc;
-
+  const activeLogoSrc = logoDataUrl || getLogoPath();
   const shouldAnimate = animateLogo !== false || !logoDataUrl;
   const animClass = shouldAnimate ? 'sl-logo-animate' : '';
 
