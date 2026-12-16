@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --sl-primary: #0b1f3b;
+  --sl-accent: #0ea5e9;
+  --sl-secondary: #d946ef;
+  --sl-surface: #f8fafc;
+  --sl-font-heading: 'Outfit', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+  --sl-font-body: 'Plus Jakarta Sans', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif;
+  --sl-radius: 1rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--sl-font-body);
+  background-color: var(--sl-surface);
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--sl-font-heading);
+}
+
+.sl-card-radius {
+  border-radius: var(--sl-radius);
+}
+
+@keyframes sl-logo-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.25));
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.035);
+    filter: drop-shadow(0 6px 14px rgba(29, 78, 216, 0.4));
+  }
+}
+
+.sl-logo-animate {
+  animation: sl-logo-float 3.4s ease-in-out infinite;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.sl-logo-animate:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 6px 16px rgba(14, 165, 233, 0.55));
+}
+
+/* Custom range slider for LKR calculator */
+input[type='range'].sl-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+input[type='range'].sl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sl-accent);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 31, 59, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].sl-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
