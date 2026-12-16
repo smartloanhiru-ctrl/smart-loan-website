@@ -93,6 +93,103 @@ h1, h2, h3, h4, .font-heading {
   color: #ffffff;
 }
 
+/* ==========================================================================
+   Hero & Card Styles (White BG + 1 Royal Blue / 2 Deep Purple / 5 Fusion / 3 Pink)
+   ========================================================================== */
+
+.sl-hero-white {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 85% 18%, rgba(29, 78, 216, 0.08), transparent 45%),
+    radial-gradient(circle at 12% 82%, rgba(126, 34, 206, 0.07), transparent 45%);
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sl-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  background-color: #fdf2f8;
+  color: #be185d;
+  border: 1px solid #fbcfe8;
+}
+
+.sl-btn-primary {
+  background-image: var(--sl-grad-blue);
+  color: #ffffff;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.sl-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(29, 78, 216, 0.45);
+  filter: brightness(1.04);
+}
+
+.sl-btn-fusion {
+  background-image: var(--sl-grad-fusion);
+  color: #ffffff;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.sl-btn-fusion:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -8px rgba(126, 34, 206, 0.4);
+  filter: brightness(1.04);
+}
+
+.sl-card-editorial {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--sl-radius);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.sl-card-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background-image: var(--sl-grad-blue);
+  opacity: 0.85;
+  transition: height 0.22s ease, opacity 0.22s ease;
+}
+
+.sl-card-editorial:hover {
+  transform: translateY(-3px);
+  border-color: #cbd5e1;
+  box-shadow: 0 14px 28px -12px rgba(29, 78, 216, 0.16);
+}
+
+.sl-card-editorial:hover::before {
+  height: 4px;
+  opacity: 1;
+}
+
+.sl-card-purple::before {
+  background-image: var(--sl-grad-purple);
+}
+
+.sl-card-fusion::before {
+  background-image: var(--sl-grad-fusion);
+}
+
+.sl-pill-pink {
+  background-image: var(--sl-grad-pink);
+  color: #ffffff;
+}
+
 /* Logo float & hover animation */
 @keyframes sl-logo-float {
   0%, 100% {
