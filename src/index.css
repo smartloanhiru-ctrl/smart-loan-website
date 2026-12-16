@@ -8,6 +8,9 @@
   --sl-surface: #ffffff;
   --sl-bg-white: #ffffff;
   --sl-bg-soft: #f8fafc;
+  --sl-border: #e2e8f0;
+  --sl-text-main: #0f172a;
+  --sl-text-muted: #475569;
 
   /* 1. Royal Blue (#0F172A -> #1D4ED8 -> #38BDF8) */
   --sl-grad-blue: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #38bdf8 100%);
@@ -36,25 +39,40 @@ html {
 body {
   font-family: var(--sl-font-body);
   background-color: #ffffff;
-  color: #0f172a;
+  color: var(--sl-text-main);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-heading {
   font-family: var(--sl-font-heading);
+  letter-spacing: -0.02em;
 }
 
 .sl-card-radius {
   border-radius: var(--sl-radius);
 }
 
-/* White surface & gradient helpers (1 / 2 / 5 + subtle 3) */
+/* Editorial white cards & structured blocks (inspired by Siyara clean layout) */
 .sl-surface-white {
   background-color: #ffffff;
-  color: #0f172a;
-  border: 1px solid #e2e8f0;
+  color: var(--sl-text-main);
+  border: 1px solid var(--sl-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.sl-surface-white:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 25px -10px rgba(29, 78, 216, 0.14);
+}
+
+.sl-section-rule {
+  border-top: 1px solid var(--sl-border);
+}
+
+/* Theme gradient utilities: 1 (Blue), 2 (Purple), 5 (Fusion), 3 (Subtle Rose Pink) */
 .sl-grad-blue {
   background-image: var(--sl-grad-blue);
   color: #ffffff;
