@@ -200,15 +200,19 @@ export const SiteDetailsTab: React.FC<{ onNotify: (msg: string) => void }> = ({ 
           <textarea
             rows={3}
             value={config.securityNotice.message[editLang]}
-            onChange={(e) =>
+            onChange={(e) => {
+              const nextValue = e.target.value;
               setConfig((prev) => ({
                 ...prev,
                 securityNotice: {
                   ...prev.securityNotice,
-                  message: { ...prev.securityNotice, [editLang]: e.target.value },
+                  message: {
+                    ...prev.securityNotice.message,
+                    [editLang]: nextValue,
+                  },
                 },
-              }))
-            }
+              }));
+            }}
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
           />
 
