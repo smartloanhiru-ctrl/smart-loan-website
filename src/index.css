@@ -49,6 +49,22 @@ h1, h2, h3, h4, .font-heading {
   letter-spacing: -0.02em;
 }
 
+/* Clean Sinhala Unicode rendering & diacritic breathing room */
+html:lang(si) body {
+  font-family: 'Noto Sans Sinhala', var(--sl-font-body);
+  line-height: 1.65;
+}
+
+html:lang(si) h1,
+html:lang(si) h2,
+html:lang(si) h3,
+html:lang(si) h4,
+html:lang(si) .font-heading {
+  font-family: 'Noto Sans Sinhala', var(--sl-font-heading);
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
 .sl-card-radius {
   border-radius: var(--sl-radius);
 }
@@ -191,66 +207,13 @@ h1, h2, h3, h4, .font-heading {
 }
 
 /* ==========================================================================
-   Hero Showcase: Big 3D "SMART LOAN" Text (Left) + Thick Glassy 3D Spin Logo (Right)
+   Hero Showcase: 3D Title + True Extruded 3D Logo Stage + Multi-Template CSS
    ========================================================================== */
-
-@keyframes sl-logo-spin-big {
-  0% {
-    transform: perspective(1000px) rotateY(0deg) scale(1);
-    filter:
-      drop-shadow(0 2px 0 #1d4ed8)
-      drop-shadow(0 4px 0 #1e1b4b)
-      drop-shadow(0 12px 24px rgba(29, 78, 216, 0.32));
-  }
-  25% {
-    transform: perspective(1000px) rotateY(90deg) scale(1.03);
-    filter:
-      drop-shadow(-4px 0 0 #7e22ce)
-      drop-shadow(-8px 0 0 #1e1b4b)
-      drop-shadow(0 14px 28px rgba(126, 34, 206, 0.38));
-  }
-  50% {
-    transform: perspective(1000px) rotateY(180deg) scale(1.04);
-    filter:
-      drop-shadow(0 -2px 0 #db2777)
-      drop-shadow(0 -4px 0 #1e1b4b)
-      drop-shadow(0 14px 28px rgba(126, 34, 206, 0.36));
-  }
-  75% {
-    transform: perspective(1000px) rotateY(270deg) scale(1.03);
-    filter:
-      drop-shadow(4px 0 0 #0284c7)
-      drop-shadow(8px 0 0 #0f172a)
-      drop-shadow(0 14px 28px rgba(29, 78, 216, 0.36));
-  }
-  100% {
-    transform: perspective(1000px) rotateY(360deg) scale(1);
-    filter:
-      drop-shadow(0 2px 0 #1d4ed8)
-      drop-shadow(0 4px 0 #1e1b4b)
-      drop-shadow(0 12px 24px rgba(29, 78, 216, 0.32));
-  }
-}
-
-.sl-logo-spin-big {
-  animation: sl-logo-spin-big 7s linear infinite;
-  transform-origin: center center;
-  transform-style: preserve-3d;
-  will-change: transform, filter;
-}
-
-.sl-logo-spin-big:hover {
-  animation-duration: 3s;
-  filter:
-    drop-shadow(0 3px 0 #db2777)
-    drop-shadow(0 6px 0 #1e1b4b)
-    drop-shadow(0 18px 34px rgba(219, 39, 119, 0.38));
-}
 
 .sl-title-3d {
   font-family: var(--sl-font-heading);
   font-weight: 900;
-  line-height: 0.98;
+  line-height: 1.05;
   letter-spacing: -0.03em;
   background-image: var(--sl-grad-fusion);
   -webkit-background-clip: text;
@@ -271,37 +234,237 @@ h1, h2, h3, h4, .font-heading {
     drop-shadow(0 14px 24px rgba(126, 34, 206, 0.32));
 }
 
-.sl-logo-stage {
+.sl-3d-stage {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 14rem;
+  height: 14rem;
   border-radius: 9999px;
-  background:
-    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.25) 45%, transparent 70%),
-    radial-gradient(circle at 70% 75%, rgba(29, 78, 216, 0.16), rgba(126, 34, 206, 0.12) 60%, transparent 78%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.9),
-    inset 0 -8px 18px rgba(29, 78, 216, 0.12),
-    0 16px 36px -12px rgba(15, 23, 42, 0.18);
-  backdrop-filter: blur(10px);
-  overflow: hidden;
+  overflow: visible;
 }
 
-.sl-logo-stage::after {
-  content: "";
+@media (min-width: 640px) {
+  .sl-3d-stage {
+    width: 16.5rem;
+    height: 16.5rem;
+  }
+}
+
+.sl-3d-stage-dark {
+  background:
+    radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.16), transparent 52%),
+    radial-gradient(circle at 50% 50%, rgba(29, 78, 216, 0.28), rgba(15, 23, 42, 0.48) 75%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow:
+    inset 0 2px 12px rgba(255, 255, 255, 0.16),
+    inset 0 -16px 32px rgba(3, 11, 28, 0.65),
+    0 24px 48px -12px rgba(14, 165, 233, 0.38);
+  backdrop-filter: blur(14px);
+}
+
+.sl-3d-stage-light {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.45) 55%, transparent 78%),
+    radial-gradient(circle at 70% 75%, rgba(29, 78, 216, 0.16), rgba(126, 34, 206, 0.14) 65%, transparent 85%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -12px 24px rgba(29, 78, 216, 0.14),
+    0 20px 42px -12px rgba(29, 78, 216, 0.24);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes sl-halo-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.sl-3d-halo-ring {
   position: absolute;
-  inset: -35% -15% auto -15%;
-  height: 65%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.58) 0%,
-    rgba(255, 255, 255, 0.14) 65%,
-    rgba(255, 255, 255, 0) 100%
+  inset: -6px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(56, 189, 248, 0.8) 60deg,
+    rgba(217, 70, 239, 0.55) 120deg,
+    transparent 200deg,
+    rgba(59, 130, 246, 0.75) 290deg,
+    transparent 360deg
   );
-  transform: rotate(-12deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: sl-halo-spin 8s linear infinite;
   pointer-events: none;
+}
+
+.sl-3d-halo-ring-inner {
+  position: absolute;
+  inset: 12px;
+  border-radius: 9999px;
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  animation: sl-halo-spin 18s linear infinite reverse;
+  pointer-events: none;
+}
+
+.sl-3d-perspective {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sl-3d-stack {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .sl-3d-stack {
+    width: 10rem;
+    height: 10rem;
+  }
+}
+
+.sl-3d-slice {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: visible;
+}
+
+.sl-3d-slice-front {
+  filter: drop-shadow(0 10px 20px rgba(15, 23, 42, 0.35));
+}
+
+.sl-3d-slice-mid {
+  filter: brightness(0.32) saturate(1.8) hue-rotate(10deg);
+  opacity: 0.92;
+}
+
+.sl-3d-slice-back {
+  filter: brightness(0.55) saturate(1.4);
+}
+
+@keyframes sl-3d-medallion {
+  0% {
+    transform: rotateX(8deg) rotateY(-28deg) translateY(0px);
+  }
+  25% {
+    transform: rotateX(-6deg) rotateY(22deg) translateY(-6px);
+  }
+  50% {
+    transform: rotateX(-8deg) rotateY(180deg) translateY(0px);
+  }
+  75% {
+    transform: rotateX(6deg) rotateY(338deg) translateY(-5px);
+  }
+  100% {
+    transform: rotateX(8deg) rotateY(332deg) translateY(0px);
+  }
+}
+
+@keyframes sl-3d-orbit {
+  0%, 100% {
+    transform: rotateX(10deg) rotateY(-20deg) rotateZ(-2deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-10deg) rotateY(20deg) rotateZ(2deg) translateY(-8px);
+  }
+}
+
+@keyframes sl-3d-coin {
+  0% {
+    transform: rotateX(8deg) rotateY(0deg);
+  }
+  50% {
+    transform: rotateX(-8deg) rotateY(180deg);
+  }
+  100% {
+    transform: rotateX(8deg) rotateY(360deg);
+  }
+}
+
+.sl-3d-anim-medallion {
+  animation: sl-3d-medallion 9s ease-in-out infinite;
+}
+
+.sl-3d-anim-orbit {
+  animation: sl-3d-orbit 5.2s ease-in-out infinite;
+}
+
+.sl-3d-anim-coin {
+  animation: sl-3d-coin 7s linear infinite;
+}
+
+.sl-3d-stage:hover .sl-3d-stack {
+  animation-play-state: paused;
+  transform: rotateX(0deg) rotateY(0deg) scale(1.07);
+  transition: transform 0.35s ease;
+}
+
+.sl-3d-pedestal-shadow {
+  position: absolute;
+  bottom: 10px;
+  width: 55%;
+  height: 14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(2, 6, 23, 0.45), transparent 72%);
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* Dark Template (Midnight Glass Pro) global surface overrides */
+html[data-template='midnight-luxury'] body {
+  background-color: #0b1120;
+  color: #f1f5f9;
+}
+
+html[data-template='midnight-luxury'] header {
+  background-color: rgba(15, 23, 42, 0.94) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html[data-template='midnight-luxury'] header nav a {
+  color: #cbd5e1;
+}
+
+html[data-template='midnight-luxury'] header nav a:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+html[data-template='midnight-luxury'] section#services,
+html[data-template='midnight-luxury'] section#about,
+html[data-template='midnight-luxury'] section#branches,
+html[data-template='midnight-luxury'] section#directors {
+  background-color: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-template='midnight-luxury'] section h2,
+html[data-template='midnight-luxury'] section h3,
+html[data-template='midnight-luxury'] section h4 {
+  color: #f8fafc !important;
+}
+
+html[data-template='midnight-luxury'] section p,
+html[data-template='midnight-luxury'] section li,
+html[data-template='midnight-luxury'] section label {
+  color: #cbd5e1;
+}
+
+html[data-template='midnight-luxury'] .sl-card-radius {
+  background-color: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
 }
 
 /* Logo float & hover animation */

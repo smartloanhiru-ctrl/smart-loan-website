@@ -7,6 +7,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { OffersAndAbout } from './components/OffersAndAbout';
 import { NewsSection } from './components/NewsSection';
 import { BranchesAndContact } from './components/BranchesAndContact';
+import { DirectorsSection } from './components/DirectorsSection';
 import { Footer } from './components/Footer';
 import { AdminPortal } from './components/admin/AdminPortal';
 
@@ -27,6 +28,7 @@ const AppContent: React.FC = () => {
         <OffersAndAbout />
         <NewsSection />
         <BranchesAndContact />
+        <DirectorsSection />
       </main>
       <Footer />
     </div>

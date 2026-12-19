@@ -70,6 +70,11 @@ export const Footer: React.FC = () => {
                   {navLabels.branches}
                 </a>
               </li>
+              <li>
+                <a href="#directors" className="hover:text-white">
+                  {UI_LABELS[language].directors.navLabel}
+                </a>
+              </li>
             </ul>
           </div>
 

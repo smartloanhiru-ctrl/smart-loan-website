@@ -698,3 +698,202 @@ export const BranchesAndContactTab: React.FC<{
     </div>
   );
 };
+
+export const DirectorsTab: React.FC<{
+  isSuperAdmin: boolean;
+  onNotify: (msg: string) => void;
+}> = ({ isSuperAdmin, onNotify }) => {
+  const { config, setConfig } = useSite();
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg font-extrabold text-slate-900">
+            Board of Directors ({config.directors.length})
+          </h2>
+          <p className="text-xs text-slate-500">
+            Upload photos, update names, roles, and details shown in the Board of Directors section at the bottom of the website.
+          </p>
+        </div>
+        {isSuperAdmin && (
+          <button
+            type="button"
+            onClick={() => {
+              setConfig((prev) => ({
+                ...prev,
+                directors: [
+                  ...prev.directors,
+                  {
+                    id: `director-${Date.now()}`,
+                    name: { en: 'New Director', si: 'නව අධ්‍යක්ෂ', ta: 'புதிய இயக்குநர்' },
+                    role: { en: 'Director', si: 'අධ්‍යක්ෂ', ta: 'இயக்குநர்' },
+                    bio: {
+                      en: 'Add director experience and leadership details here.',
+                      si: 'අධ්‍යක්ෂවරයාගේ විස්තර මෙහි ඇතුළත් කරන්න.',
+                      ta: 'இயக்குநர் விவரங்களை இங்கே சேர்க்கவும்.',
+                    },
+                    photoUrl: '',
+                  },
+                ],
+              }));
+              onNotify('Added new director card');
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-800"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add Director</span>
+          </button>
+        )}
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        {config.directors.map((director, idx) => (
+          <div key={director.id} className="space-y-3 rounded-xl border border-slate-200 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">
+                Director #{idx + 1}
+              </span>
+              {isSuperAdmin && config.directors.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfig((prev) => ({
+                      ...prev,
+                      directors: prev.directors.filter((d) => d.id !== director.id),
+                    }));
+                    onNotify('Director removed');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Delete</span>
+                </button>
+              )}
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="block text-[11px] font-bold text-slate-600">
+                Name (English)
+                <input
+                  type="text"
+                  value={director.name.en}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.directors];
+                      next[idx] = { ...director, name: { ...director.name, en: e.target.value } };
+                      return { ...prev, directors: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-900"
+                />
+              </label>
+              <label className="block text-[11px] font-bold text-slate-600">
+                Name (Sinhala)
+                <input
+                  type="text"
+                  value={director.name.si}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.directors];
+                      next[idx] = { ...director, name: { ...director.name, si: e.target.value } };
+                      return { ...prev, directors: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="block text-[11px] font-bold text-slate-600">
+                Role / Position (English)
+                <input
+                  type="text"
+                  value={director.role.en}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.directors];
+                      next[idx] = { ...director, role: { ...director.role, en: e.target.value } };
+                      return { ...prev, directors: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+              <label className="block text-[11px] font-bold text-slate-600">
+                Role / Position (Sinhala)
+                <input
+                  type="text"
+                  value={director.role.si}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.directors];
+                      next[idx] = { ...director, role: { ...director.role, si: e.target.value } };
+                      return { ...prev, directors: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+            </div>
+
+            <label className="block text-[11px] font-bold text-slate-600">
+              Details / Bio (English)
+              <textarea
+                rows={2}
+                value={director.bio.en}
+                onChange={(e) =>
+                  setConfig((prev) => {
+                    const next = [...prev.directors];
+                    next[idx] = { ...director, bio: { ...director.bio, en: e.target.value } };
+                    return { ...prev, directors: next };
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+              />
+            </label>
+
+            <label className="block text-[11px] font-bold text-slate-600">
+              Details / Bio (Sinhala)
+              <textarea
+                rows={2}
+                value={director.bio.si}
+                onChange={(e) =>
+                  setConfig((prev) => {
+                    const next = [...prev.directors];
+                    next[idx] = { ...director, bio: { ...director.bio, si: e.target.value } };
+                    return { ...prev, directors: next };
+                  })
+                }
+                className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+              />
+            </label>
+
+            <ImageUploadField
+              label="Director Photo"
+              imageUrl={director.photoUrl}
+              onUpload={(dataUrl) => {
+                setConfig((prev) => {
+                  const next = [...prev.directors];
+                  next[idx] = { ...director, photoUrl: dataUrl };
+                  return { ...prev, directors: next };
+                });
+                onNotify(`Uploaded photo for ${director.name.en}`);
+              }}
+              onDelete={() => {
+                setConfig((prev) => {
+                  const next = [...prev.directors];
+                  next[idx] = { ...director, photoUrl: '' };
+                  return { ...prev, directors: next };
+                });
+                onNotify('Director photo removed');
+              }}
+              emptyHint="Upload a portrait or passport-style photo for this director."
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

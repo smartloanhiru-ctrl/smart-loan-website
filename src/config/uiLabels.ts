@@ -66,6 +66,12 @@ export const UI_LABELS: Record<
       directions: string;
       trustBadges: [string, string, string];
     };
+    directors: {
+      eyebrow: string;
+      heading: string;
+      subheading: string;
+      navLabel: string;
+    };
     contact: {
       eyebrow: string;
       heading: string;
@@ -159,6 +165,12 @@ export const UI_LABELS: Record<
       directions: 'Directions',
       trustBadges: ['No Appointment Needed', '24–48 Hr Processing', 'Verified Branch Officers'],
     },
+    directors: {
+      eyebrow: 'Leadership Team',
+      heading: 'Our Board of Directors',
+      subheading: 'Meet the experienced leadership guiding SMART LOAN with integrity, transparency, and community trust.',
+      navLabel: 'Board of Directors',
+    },
     contact: {
       eyebrow: 'Get in Touch',
       heading: 'Request a Callback or Branch Visit',
@@ -251,6 +263,12 @@ export const UI_LABELS: Record<
       directions: 'මාර්ග සිතියම',
       trustBadges: ['පූර්ව වෙන්කිරීම් අනවශ්‍යයි', 'පැය 24–48 කඩිනම් සේවාව', 'නිල ශාඛා නියෝජිතයින්'],
     },
+    directors: {
+      eyebrow: 'නායකත්ව මණ්ඩලය',
+      heading: 'අපගේ අධ්‍යක්ෂ මණ්ඩලය',
+      subheading: 'විනිවිදභාවය, විශ්වාසය සහ වගකීමෙන් යුතුව SMART LOAN මෙහෙයවන අධ්‍යක්ෂ මණ්ඩලය.',
+      navLabel: 'අධ්‍යක්ෂ මණ්ඩලය',
+    },
     contact: {
       eyebrow: 'සම්බන්ධ වන්න',
       heading: 'ඇමතුමක් හෝ ශාඛා හමුවක් ඉල්ලන්න',
@@ -342,6 +360,12 @@ export const UI_LABELS: Record<
       callBranch: 'அழைக்கவும்',
       directions: 'வழிகாட்டி',
       trustBadges: ['முன்பதிவு தேவையில்லை', '24–48 மணி நேர சேவை', 'அங்கீகரிக்கப்பட்ட அதிகாரிகள்'],
+    },
+    directors: {
+      eyebrow: 'தலைமைத்துவம்',
+      heading: 'எமது இயக்குநர்கள் குழு',
+      subheading: 'நம்பிக்கை மற்றும் வெளிப்படைத்தன்மையுடன் SMART LOAN ஐ வழிநடத்தும் எமது இயக்குநர்கள்.',
+      navLabel: 'இயக்குநர்கள் குழு',
     },
     contact: {
       eyebrow: 'தொடர்பு கொள்ள',

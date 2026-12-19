@@ -5,7 +5,8 @@ export type AdminRole = 'admin' | 'super_admin';
 export interface AdminAccount {
   id: string;
   username: string;
-  password: string;
+  passwordHash: string;
+  salt: string;
   displayName: string;
   role: AdminRole;
 }
@@ -19,10 +20,18 @@ export interface LocalizedText {
 export type HeadingFontOption = 'Plus Jakarta Sans' | 'Outfit' | 'Poppins' | 'Inter';
 export type BodyFontOption = 'Plus Jakarta Sans' | 'Inter' | 'Poppins' | 'Outfit';
 export type RadiusStyle = 'rounded' | 'sharp' | 'pill';
+export type SiteTemplateId =
+  | 'royal-executive'
+  | 'pearl-editorial'
+  | 'emerald-trust'
+  | 'midnight-luxury';
+export type Logo3DStyle = 'medallion' | 'orbit' | 'coin';
 
 export interface ThemeConfig {
   brandName: string;
   taglineSinhala: string;
+  templateId: SiteTemplateId;
+  logo3DStyle: Logo3DStyle;
   primaryColor: string;
   accentColor: string;
   secondaryAccent: string;
@@ -92,6 +101,38 @@ export interface NewsItem {
   gallery: string[];
 }
 
+export interface DirectorMember {
+  id: string;
+  name: LocalizedText;
+  role: LocalizedText;
+  bio: LocalizedText;
+  photoUrl: string;
+}
+
+export interface VideoAdItem {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  videoUrl: string;
+  active: boolean;
+}
+
+export interface GalleryPhotoItem {
+  id: string;
+  caption: LocalizedText;
+  category: LocalizedText;
+  imageUrl: string;
+}
+
+export interface AdBannerItem {
+  id: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  imageUrl: string;
+  linkUrl: string;
+  active: boolean;
+}
+
 export interface BranchLocation {
   id: string;
   name: LocalizedText;
@@ -134,6 +175,10 @@ export interface SiteConfig {
   about: AboutConfig;
   news: NewsItem[];
   branches: BranchLocation[];
+  directors: DirectorMember[];
+  videoAds: VideoAdItem[];
+  photoGallery: GalleryPhotoItem[];
+  advertisingBanners: AdBannerItem[];
   contact: ContactConfig;
   adminAccounts: AdminAccount[];
 }

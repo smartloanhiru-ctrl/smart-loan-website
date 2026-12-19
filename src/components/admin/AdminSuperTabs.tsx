@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Download, Plus, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
+import { LOGO_3D_STYLES, SITE_TEMPLATES } from '../../config/templates';
 import type {
   AdminRole,
   BodyFontOption,
   HeadingFontOption,
   Language,
+  Logo3DStyle,
   RadiusStyle,
   SiteConfig,
 } from '../../types/site';
@@ -453,14 +455,80 @@ export const BrandAndThemeTab: React.FC<{ onNotify: (msg: string) => void }> = (
             <span>Show Brand Text Beside Uploaded Logo</span>
           </label>
         </div>
+
+        <div className="border-t border-slate-200 pt-4">
+          <span className="block text-xs font-bold text-slate-700">3D Hero Logo Rotation Style</span>
+          <div className="mt-2 grid grid-cols-3 gap-2">
+            {LOGO_3D_STYLES.map((st) => {
+              const active = (config.theme.logo3DStyle || 'coin') === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => {
+                    setConfig((prev) => ({
+                      ...prev,
+                      theme: { ...prev.theme, logo3DStyle: st.id as Logo3DStyle },
+                    }));
+                    onNotify(`3D logo set to ${st.name}`);
+                  }}
+                  className={`rounded-xl border px-2.5 py-2 text-left text-xs font-bold transition ${
+                    active
+                      ? 'border-blue-700 bg-blue-50 text-blue-800'
+                      : 'border-slate-200 text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  <div>{st.name}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
         <div>
           <h2 className="font-heading text-lg font-extrabold text-slate-900">
-            Colors, Fonts & Shape
+            Website Template, Colors &amp; Fonts
           </h2>
-          <p className="text-xs text-slate-500">Pick a color preset or fine-tune colors and fonts.</p>
+          <p className="text-xs text-slate-500">Pick a full design template or fine-tune colors and fonts.</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5">
+          {SITE_TEMPLATES.map((tpl) => {
+            const active = (config.theme.templateId || 'royal-executive') === tpl.id;
+            return (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => {
+                  setConfig((prev) => ({
+                    ...prev,
+                    theme: {
+                      ...prev.theme,
+                      templateId: tpl.id,
+                      primaryColor: tpl.primaryColor,
+                      accentColor: tpl.accentColor,
+                      secondaryAccent: tpl.secondaryAccent,
+                      surfaceColor: tpl.surfaceColor,
+                    },
+                  }));
+                  onNotify(`Applied ${tpl.name} template`);
+                }}
+                className={`flex items-center gap-2 rounded-xl border p-2.5 text-left text-xs font-bold transition ${
+                  active
+                    ? 'border-blue-700 bg-blue-50 text-blue-900'
+                    : 'border-slate-200 text-slate-700 hover:border-slate-400'
+                }`}
+              >
+                <span
+                  className="h-5 w-8 shrink-0 rounded border border-slate-200"
+                  style={{ background: tpl.previewGradient }}
+                />
+                <span>{tpl.name}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">

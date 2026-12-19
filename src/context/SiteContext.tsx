@@ -1,10 +1,24 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { DEFAULT_SITE_CONFIG } from '../config/defaultSiteConfig';
-import type { AdminAccount, Language, LocalizedText, SiteConfig } from '../types/site';
+import type { AdminAccount, AdminRole, Language, LocalizedText, SiteConfig } from '../types/site';
+import {
+  generateSalt,
+  hashPasswordWithSalt,
+  isSupabaseAuthConfigured,
+  signInWithSupabase,
+  verifyPasswordHash,
+} from '../utils/authCrypto';
 
-const CONFIG_STORAGE_KEY = 'smartloan_site_config_v5';
+const CONFIG_STORAGE_KEY = 'smartloan_site_config_v9';
 const LANG_STORAGE_KEY = 'smartloan_lang_v1';
-const SESSION_STORAGE_KEY = 'smartloan_admin_session_v1';
+const SESSION_STORAGE_KEY = 'smartloan_admin_session_v2';
+
+export interface ActiveAdminSession {
+  id: string;
+  username: string;
+  displayName: string;
+  role: AdminRole;
+}
 
 interface SiteContextValue {
   config: SiteConfig;
@@ -18,8 +32,17 @@ interface SiteContextValue {
   isAdminRoute: boolean;
   openAdminPortal: () => void;
   closeAdminPortal: () => void;
-  currentAdmin: AdminAccount | null;
-  loginAdmin: (username: string, password: string) => boolean;
+  currentAdmin: ActiveAdminSession | null;
+  needsInitialSetup: boolean;
+  supabaseEnabled: boolean;
+  setupInitialSuperAdmin: (username: string, password: string, displayName: string) => Promise<void>;
+  createAdminAccount: (
+    username: string,
+    password: string,
+    displayName: string,
+    role: AdminRole
+  ) => Promise<void>;
+  loginAdmin: (username: string, password: string) => Promise<{ ok: boolean; error?: string }>;
   logoutAdmin: () => void;
 }
 
@@ -38,21 +61,29 @@ function loadStoredConfig(): SiteConfig {
       hero: { ...DEFAULT_SITE_CONFIG.hero, ...parsed.hero },
       about: { ...DEFAULT_SITE_CONFIG.about, ...parsed.about },
       contact: { ...DEFAULT_SITE_CONFIG.contact, ...parsed.contact },
-      adminAccounts:
-        parsed.adminAccounts && parsed.adminAccounts.length > 0
-          ? parsed.adminAccounts
-          : DEFAULT_SITE_CONFIG.adminAccounts,
+      directors:
+        parsed.directors && parsed.directors.length > 0
+          ? parsed.directors
+          : DEFAULT_SITE_CONFIG.directors,
+      videoAds: Array.isArray(parsed.videoAds) ? parsed.videoAds : DEFAULT_SITE_CONFIG.videoAds,
+      photoGallery: Array.isArray(parsed.photoGallery)
+        ? parsed.photoGallery
+        : DEFAULT_SITE_CONFIG.photoGallery,
+      advertisingBanners: Array.isArray(parsed.advertisingBanners)
+        ? parsed.advertisingBanners
+        : DEFAULT_SITE_CONFIG.advertisingBanners,
+      adminAccounts: Array.isArray(parsed.adminAccounts) ? parsed.adminAccounts : [],
     };
   } catch {
     return DEFAULT_SITE_CONFIG;
   }
 }
 
-function loadStoredSession(): AdminAccount | null {
+function loadStoredSession(): ActiveAdminSession | null {
   try {
     const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as AdminAccount;
+    return JSON.parse(raw) as ActiveAdminSession;
   } catch {
     return null;
   }
@@ -71,7 +102,9 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   });
   const [selectedLoanNote, setSelectedLoanNote] = useState('');
   const [isAdminRoute, setIsAdminRoute] = useState(() => window.location.hash === '#/admin');
-  const [currentAdmin, setCurrentAdmin] = useState<AdminAccount | null>(loadStoredSession);
+  const [currentAdmin, setCurrentAdmin] = useState<ActiveAdminSession | null>(loadStoredSession);
+  const supabaseEnabled = isSupabaseAuthConfigured();
+  const needsInitialSetup = !supabaseEnabled && config.adminAccounts.length === 0;
 
   useEffect(() => {
     const onHashChange = () => {
@@ -85,13 +118,14 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
     } catch {
-      // storage quota exceeded if very large images are uploaded; ignore gracefully
+      // storage quota exceeded if very large files are stored; ignore gracefully
     }
   }, [config]);
 
   useEffect(() => {
     const root = document.documentElement;
     const {
+      templateId,
       primaryColor,
       accentColor,
       secondaryAccent,
@@ -101,34 +135,32 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
       borderRadius,
     } = config.theme;
 
-    const effectivePrimary = primaryColor || '#1D4ED8';
-    const effectiveAccent = accentColor || '#0284C7';
-    const effectiveSecondary = secondaryAccent || '#7E22CE';
-    const effectiveSurface = '#FFFFFF';
+    const effectiveTemplate = templateId || 'royal-executive';
+    const effectivePrimary = primaryColor || '#051636';
+    const effectiveAccent = accentColor || '#1d4ed8';
+    const effectiveSecondary = secondaryAccent || '#0ea5e9';
+    const isMidnight = effectiveTemplate === 'midnight-luxury';
 
+    root.setAttribute('data-template', effectiveTemplate);
     root.style.setProperty('--sl-primary', effectivePrimary);
     root.style.setProperty('--sl-accent', effectiveAccent);
     root.style.setProperty('--sl-secondary', effectiveSecondary);
-    root.style.setProperty('--sl-surface', effectiveSurface);
-    root.style.setProperty('--sl-bg-white', '#FFFFFF');
-    root.style.setProperty('--sl-bg-soft', surfaceColor || '#F8FAFC');
+    root.style.setProperty('--sl-surface', isMidnight ? '#0b1120' : surfaceColor || '#f8fafc');
+    root.style.setProperty('--sl-bg-white', isMidnight ? '#0f172a' : '#FFFFFF');
+    root.style.setProperty('--sl-bg-soft', isMidnight ? '#0b1120' : surfaceColor || '#F8FAFC');
 
-    // 1. Royal Blue gradient
     root.style.setProperty(
       '--sl-grad-blue',
       'linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #38BDF8 100%)'
     );
-    // 2. Deep Purple gradient
     root.style.setProperty(
       '--sl-grad-purple',
       'linear-gradient(135deg, #1E1B4B 0%, #6D28D9 55%, #C084FC 100%)'
     );
-    // 5. Blue-Magenta Fusion gradient
     root.style.setProperty(
       '--sl-grad-fusion',
       'linear-gradient(135deg, #172554 0%, #7E22CE 55%, #F0ABFC 100%)'
     );
-    // 3. Subtle Rose Pink accent
     root.style.setProperty('--sl-accent-pink', '#DB2777');
     root.style.setProperty(
       '--sl-grad-pink',
@@ -147,10 +179,11 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
       '--sl-radius',
       borderRadius === 'sharp' ? '0.375rem' : borderRadius === 'pill' ? '1.75rem' : '1rem'
     );
+    document.documentElement.lang = language;
     document.title = isAdminRoute
       ? `${config.theme.brandName} | Admin Portal`
       : `${config.theme.brandName} | Fast Vehicle & Business Loans in Sri Lanka`;
-  }, [config.theme, isAdminRoute]);
+  }, [config.theme, isAdminRoute, language]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
@@ -162,12 +195,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const resetConfig = () => {
-    setConfig(DEFAULT_SITE_CONFIG);
-    try {
-      localStorage.removeItem(CONFIG_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
+    setConfig((prev) => ({
+      ...DEFAULT_SITE_CONFIG,
+      adminAccounts: prev.adminAccounts,
+    }));
   };
 
   const openAdminPortal = () => {
@@ -182,18 +213,97 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const loginAdmin = (username: string, password: string): boolean => {
-    const match = config.adminAccounts.find(
-      (acc) => acc.username.trim().toLowerCase() === username.trim().toLowerCase() && acc.password === password
-    );
-    if (!match) return false;
-    setCurrentAdmin(match);
+  const saveSession = (session: ActiveAdminSession) => {
+    setCurrentAdmin(session);
     try {
-      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(match));
+      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
     } catch {
       // ignore
     }
-    return true;
+  };
+
+  const createAdminAccount = async (
+    username: string,
+    password: string,
+    displayName: string,
+    role: AdminRole
+  ) => {
+    const salt = generateSalt();
+    const passwordHash = await hashPasswordWithSalt(password, salt);
+    const account: AdminAccount = {
+      id: `acc-${Date.now()}`,
+      username: username.trim(),
+      passwordHash,
+      salt,
+      displayName: displayName.trim() || username.trim(),
+      role,
+    };
+    setConfig((prev) => ({
+      ...prev,
+      adminAccounts: [...prev.adminAccounts, account],
+    }));
+  };
+
+  const setupInitialSuperAdmin = async (
+    username: string,
+    password: string,
+    displayName: string
+  ) => {
+    const salt = generateSalt();
+    const passwordHash = await hashPasswordWithSalt(password, salt);
+    const account: AdminAccount = {
+      id: `owner-${Date.now()}`,
+      username: username.trim(),
+      passwordHash,
+      salt,
+      displayName: displayName.trim() || username.trim(),
+      role: 'super_admin',
+    };
+    setConfig((prev) => ({
+      ...prev,
+      adminAccounts: [account],
+    }));
+    saveSession({
+      id: account.id,
+      username: account.username,
+      displayName: account.displayName,
+      role: account.role,
+    });
+  };
+
+  const loginAdmin = async (
+    username: string,
+    password: string
+  ): Promise<{ ok: boolean; error?: string }> => {
+    if (supabaseEnabled) {
+      const res = await signInWithSupabase(username.trim(), password);
+      if (!res.ok) return { ok: false, error: res.error };
+      saveSession({
+        id: `sb-${Date.now()}`,
+        username: username.trim(),
+        displayName: res.displayName || username.trim(),
+        role: res.role || 'admin',
+      });
+      return { ok: true };
+    }
+
+    const match = config.adminAccounts.find(
+      (acc) => acc.username.trim().toLowerCase() === username.trim().toLowerCase()
+    );
+    if (!match) {
+      return { ok: false, error: 'Invalid username or password.' };
+    }
+    const valid = await verifyPasswordHash(password, match.salt, match.passwordHash);
+    if (!valid) {
+      return { ok: false, error: 'Invalid username or password.' };
+    }
+    saveSession({
+      id: match.id,
+      username: match.username,
+      displayName: match.displayName,
+      role: match.role,
+    });
+    return { ok: true };
   };
 
   const logoutAdmin = () => {
@@ -224,6 +334,10 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
         openAdminPortal,
         closeAdminPortal,
         currentAdmin,
+        needsInitialSetup,
+        supabaseEnabled,
+        setupInitialSuperAdmin,
+        createAdminAccount,
         loginAdmin,
         logoutAdmin,
       }}

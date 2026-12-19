@@ -4,6 +4,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   theme: {
     brandName: 'SMART LOAN',
     taglineSinhala: 'ඔබේ පැතුම් මාවත',
+    templateId: 'royal-executive',
+    logo3DStyle: 'coin',
     primaryColor: '#051636',
     accentColor: '#1d4ed8',
     secondaryAccent: '#0ea5e9',
@@ -262,13 +264,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       ta: '2019 இல் நிறுவப்பட்ட SMART LOAN, இலங்கை தனிநபர்கள், வாகன உரிமையாளர்கள் மற்றும் சிறு வணிகர்களுக்கு விரைவான மற்றும் வெளிப்படையான நிதித் தீர்வுகளை வழங்கி வருகிறது.',
     },
     mission: {
-      en: 'Our mission is to deliver quick, accessible, and fair collateral-backed financial solutions that empower every home and enterprise to move forward with confidence.',
-      si: 'සෑම නිවසකටම සහ ව්‍යාපාරයකටම විශ්වාසයෙන් ඉදිරියට යාමට හැකි වන පරිදි වේගවත්, පහසු සහ සාධාරණ මූල්‍ය විසඳුම් ලබාදීම අපගේ මෙහෙවරයි.',
+      en: 'Smart mission is to deliver tailored financial solutions with integrity, and exceptional service. We strive to simplify complexity, foster long-term relationships, and drive prosperity for our clients, employees, and communities.',
+      si: 'SMART මෙහෙවර වන්නේ අඛණ්ඩතාවයෙන් සහ සුවිශේෂී සේවාවක් සහිතව සකස් කළ මූල්‍ය විසඳුම් ලබා දීමයි. අපි සංකීර්ණත්වය සරල කිරීමට, දිගුකාලීන සබඳතා වර්ධනය කිරීමට සහ අපගේ සේවාදායකයින්, සේවකයින් සහ ප්‍රජාවන් සඳහා සමෘද්ධිය ගෙන ඒමට උත්සාහ කරමු.',
       ta: 'ஒவ்வொரு இல்லமும் வணிகமும் நம்பிக்கையுடன் முன்னேற விரைவான, எளிதில் அணுகக்கூடிய மற்றும் நியாயமான நிதித் தீர்வுகளை வழங்குவதே எமது நோக்கமாகும்.',
     },
     vision: {
-      en: 'To be Sri Lanka’s most trusted community-focused vehicle and SME lending partner, known for integrity, personal service, and clear terms.',
-      si: 'විනිවිදභාවය, සුහදශීලී සේවාව සහ විශ්වසනීයත්වය තුළින් ශ්‍රී ලංකාවේ වඩාත්ම විශ්වාසදායක වාහන සහ ව්‍යාපාරික මූල්‍ය සහකරු බවට පත්වීම අපගේ දැක්මයි.',
+      en: 'To be the most trusted and innovative financial partner, empowering individuals and businesses to achieve sustainable growth and financial freedom.',
+      si: 'SMART දැක්ම වන්නේ තිරසාර වර්ධනයක් සහ මූල්‍ය නිදහසක් අත්කර ගැනීම සඳහා පුද්ගලයන් සහ ව්‍යාපාර බලගන්වමින්, වඩාත්ම විශ්වාසදායක සහ නව්‍ය මූල්‍ය සහකරු වීමයි.',
       ta: 'நேர்மை, தனிப்பட்ட சேவை மற்றும் தெளிவான விதிமுறைகளுக்கு பெயர் பெற்ற இலங்கையின் மிகவும் நம்பகமான நிதிப் பங்காளராகத் திகழ்வதே எமது தொலைநோக்காகும்.',
     },
     whyChoose: [
@@ -457,6 +459,87 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       mapUrl: 'https://maps.google.com/?q=Ihala+Biyanwila+Kadawatha',
     },
   ],
+  directors: [
+    {
+      id: 'director-1',
+      name: {
+        en: 'Director Name 01',
+        si: 'අධ්‍යක්ෂ 01',
+        ta: 'இயக்குநர் 01',
+      },
+      role: {
+        en: 'Chairman & Managing Director',
+        si: 'සභාපති සහ කළමනාකාර අධ්‍යක්ෂ',
+        ta: 'தலைவர் மற்றும் நிர்வாக இயக்குநர்',
+      },
+      bio: {
+        en: 'Leading SMART LOAN since 2019 with a commitment to fair, collateral-backed vehicle and business financing.',
+        si: '2019 සිට විශ්වාසනීය හා සාධාරණ මූල්‍ය සේවාවක් සැපයීමට නායකත්වය දෙයි.',
+        ta: '2019 முதல் நம்பகமான நிதி சேவைக்கு தலைமை தாங்குகிறார்.',
+      },
+      photoUrl: '',
+    },
+    {
+      id: 'director-2',
+      name: {
+        en: 'Director Name 02',
+        si: 'අධ්‍යක්ෂ 02',
+        ta: 'இயக்குநர் 02',
+      },
+      role: {
+        en: 'Director — Operations & Branches',
+        si: 'අධ්‍යක්ෂ — මෙහෙයුම් සහ ශාඛා ජාලය',
+        ta: 'இயக்குநர் — செயல்பாடுகள் & கிளைகள்',
+      },
+      bio: {
+        en: 'Overseeing branch service quality across Gampaha, Kirindiwela, Nittambuwa, and Kadawatha.',
+        si: 'ගම්පහ, කිරිඳිවැල, නිට්ටඹුව සහ කඩවත ශාඛා වල පාරිභෝගික සේවාව අධීක්ෂණය කරයි.',
+        ta: 'அனைத்து கிளைகளின் வாடிக்கையாளர் சேவைத் தரத்தை மேற்பார்வையிடுகிறார்.',
+      },
+      photoUrl: '',
+    },
+    {
+      id: 'director-3',
+      name: {
+        en: 'Director Name 03',
+        si: 'අධ්‍යක්ෂ 03',
+        ta: 'இயக்குநர் 03',
+      },
+      role: {
+        en: 'Director — Finance & Risk',
+        si: 'අධ්‍යක්ෂ — මූල්‍ය සහ අවදානම් කළමනාකරණය',
+        ta: 'இயக்குநர் — நிதி & இடர் மேலாண்மை',
+      },
+      bio: {
+        en: 'Ensuring transparent terms, sustainable lending practices, and zero hidden charges for customers.',
+        si: 'විනිවිදභාවයෙන් යුතු කොන්දේසි සහ සැඟවුණු ගාස්තු නොමැති මූල්‍ය පාලනය තහවුරු කරයි.',
+        ta: 'வெளிப்படையான நிதி விதிமுறைகள் மற்றும் மறைமுக கட்டணமற்ற சேவையை உறுதி செய்கிறார்.',
+      },
+      photoUrl: '',
+    },
+    {
+      id: 'director-4',
+      name: {
+        en: 'Director Name 04',
+        si: 'අධ්‍යක්ෂ 04',
+        ta: 'இயக்குநர் 04',
+      },
+      role: {
+        en: 'Director — Credit & Business Growth',
+        si: 'අධ්‍යක්ෂ — ණය සහ ව්‍යාපාර සංවර්ධන',
+        ta: 'இயக்குநர் — கடன் & வணிக வளர்ச்சி',
+      },
+      bio: {
+        en: 'Guiding rapid 24–48 hour vehicle and SME loan approvals tailored to Sri Lankan entrepreneurs.',
+        si: 'ශ්‍රී ලාංකේය ව්‍යවසායකයින් සඳහා පැය 24–48 කඩිනම් ණය අනුමැතිය මෙහෙයවයි.',
+        ta: 'இலங்கை தொழில்முனைவோருக்கான விரைவான 24–48 மணி நேர கடன் அனுமதியை வழிநடத்துகிறார்.',
+      },
+      photoUrl: '',
+    },
+  ],
+  videoAds: [],
+  photoGallery: [],
+  advertisingBanners: [],
   contact: {
     primaryPhone: '+94 77 760 5043',
     whatsappNumber: '94777605043',
@@ -466,20 +549,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     saturdayHours: 'Saturday: 8:30 AM – 1:00 PM',
     sundayHours: 'Sunday: Closed',
   },
-  adminAccounts: [
-    {
-      id: 'preview-super-admin',
-      username: 'superadmin',
-      password: 'super123',
-      displayName: 'Owner (Super Admin)',
-      role: 'super_admin',
-    },
-    {
-      id: 'preview-branch-admin',
-      username: 'admin',
-      password: 'admin123',
-      displayName: 'Branch Content Admin',
-      role: 'admin',
-    },
-  ],
+  // No hardcoded passwords in source code: accounts are created securely on first setup or via Supabase Auth
+  adminAccounts: [],
 };
