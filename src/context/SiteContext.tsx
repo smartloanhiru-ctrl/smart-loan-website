@@ -1,5 +1,9 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { DEFAULT_SITE_CONFIG } from '../config/defaultSiteConfig';
+import {
+  fetchSiteConfigFromSupabase,
+  saveSiteConfigToSupabase,
+} from '../lib/supabase';
 import type { AdminAccount, AdminRole, Language, LocalizedText, SiteConfig } from '../types/site';
 import {
   generateSalt,
@@ -48,32 +52,41 @@ interface SiteContextValue {
 
 const SiteContext = createContext<SiteContextValue | null>(null);
 
+function normalizeSiteConfig(
+  parsed: Partial<SiteConfig>,
+  fallbackAccounts: AdminAccount[] = []
+): SiteConfig {
+  return {
+    ...DEFAULT_SITE_CONFIG,
+    ...parsed,
+    theme: { ...DEFAULT_SITE_CONFIG.theme, ...parsed.theme },
+    securityNotice: { ...DEFAULT_SITE_CONFIG.securityNotice, ...parsed.securityNotice },
+    hero: { ...DEFAULT_SITE_CONFIG.hero, ...parsed.hero },
+    about: { ...DEFAULT_SITE_CONFIG.about, ...parsed.about },
+    contact: { ...DEFAULT_SITE_CONFIG.contact, ...parsed.contact },
+    directors:
+      parsed.directors && parsed.directors.length > 0
+        ? parsed.directors
+        : DEFAULT_SITE_CONFIG.directors,
+    videoAds: Array.isArray(parsed.videoAds) ? parsed.videoAds : DEFAULT_SITE_CONFIG.videoAds,
+    photoGallery: Array.isArray(parsed.photoGallery)
+      ? parsed.photoGallery
+      : DEFAULT_SITE_CONFIG.photoGallery,
+    advertisingBanners: Array.isArray(parsed.advertisingBanners)
+      ? parsed.advertisingBanners
+      : DEFAULT_SITE_CONFIG.advertisingBanners,
+    adminAccounts: Array.isArray(parsed.adminAccounts)
+      ? parsed.adminAccounts
+      : fallbackAccounts,
+  };
+}
+
 function loadStoredConfig(): SiteConfig {
   try {
     const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
     if (!raw) return DEFAULT_SITE_CONFIG;
     const parsed = JSON.parse(raw) as Partial<SiteConfig>;
-    return {
-      ...DEFAULT_SITE_CONFIG,
-      ...parsed,
-      theme: { ...DEFAULT_SITE_CONFIG.theme, ...parsed.theme },
-      securityNotice: { ...DEFAULT_SITE_CONFIG.securityNotice, ...parsed.securityNotice },
-      hero: { ...DEFAULT_SITE_CONFIG.hero, ...parsed.hero },
-      about: { ...DEFAULT_SITE_CONFIG.about, ...parsed.about },
-      contact: { ...DEFAULT_SITE_CONFIG.contact, ...parsed.contact },
-      directors:
-        parsed.directors && parsed.directors.length > 0
-          ? parsed.directors
-          : DEFAULT_SITE_CONFIG.directors,
-      videoAds: Array.isArray(parsed.videoAds) ? parsed.videoAds : DEFAULT_SITE_CONFIG.videoAds,
-      photoGallery: Array.isArray(parsed.photoGallery)
-        ? parsed.photoGallery
-        : DEFAULT_SITE_CONFIG.photoGallery,
-      advertisingBanners: Array.isArray(parsed.advertisingBanners)
-        ? parsed.advertisingBanners
-        : DEFAULT_SITE_CONFIG.advertisingBanners,
-      adminAccounts: Array.isArray(parsed.adminAccounts) ? parsed.adminAccounts : [],
-    };
+    return normalizeSiteConfig(parsed);
   } catch {
     return DEFAULT_SITE_CONFIG;
   }
@@ -106,6 +119,9 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const supabaseEnabled = isSupabaseAuthConfigured();
   const needsInitialSetup = !supabaseEnabled && config.adminAccounts.length === 0;
 
+  const hasHydratedFromRemote = useRef(false);
+  const skipNextRemoteSave = useRef(true);
+
   useEffect(() => {
     const onHashChange = () => {
       setIsAdminRoute(window.location.hash === '#/admin');
@@ -115,11 +131,48 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
+    let active = true;
+
+    fetchSiteConfigFromSupabase().then((remoteConfig) => {
+      if (!active) return;
+      hasHydratedFromRemote.current = true;
+
+      if (remoteConfig) {
+        skipNextRemoteSave.current = true;
+        setConfig((prev) =>
+          normalizeSiteConfig(
+            {
+              ...remoteConfig,
+              adminAccounts:
+                remoteConfig.adminAccounts && remoteConfig.adminAccounts.length > 0
+                  ? remoteConfig.adminAccounts
+                  : prev.adminAccounts,
+            },
+            prev.adminAccounts
+          )
+        );
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify(config));
     } catch {
       // storage quota exceeded if very large files are stored; ignore gracefully
     }
+
+    if (skipNextRemoteSave.current) {
+      skipNextRemoteSave.current = false;
+      if (!hasHydratedFromRemote.current) return;
+    }
+
+    const { adminAccounts: _omitAccounts, ...publicConfig } = config;
+    void saveSiteConfigToSupabase(publicConfig as SiteConfig);
   }, [config]);
 
   useEffect(() => {
