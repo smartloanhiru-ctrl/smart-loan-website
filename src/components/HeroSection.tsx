@@ -21,6 +21,24 @@ export const HeroSection: React.FC = () => {
       ? `radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.24) 0%, transparent 44%), radial-gradient(circle at 14% 82%, rgba(129, 140, 248, 0.24) 0%, transparent 46%), linear-gradient(135deg, #050811 0%, #0f172a 50%, #1e1b4b 100%)`
       : undefined;
 
+  const brandTitle = isDarkHero ? (
+    <span
+      className="font-heading block text-5xl font-black uppercase leading-none tracking-tight sm:text-6xl xl:text-7xl"
+      style={{
+        backgroundImage: `linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, ${secondaryAccent} 100%)`,
+        WebkitBackgroundClip: 'text',
+        backgroundClip: 'text',
+        color: 'transparent',
+      }}
+    >
+      {config.theme.brandName || 'SMART LOAN'}
+    </span>
+  ) : (
+    <span className="sl-title-3d block text-5xl uppercase leading-none sm:text-6xl xl:text-7xl">
+      {config.theme.brandName || 'SMART LOAN'}
+    </span>
+  );
+
   return (
     <section
       id="home"
@@ -43,25 +61,14 @@ export const HeroSection: React.FC = () => {
             <span>{t(config.hero.badge)}</span>
           </div>
 
-          <div className="mt-5">
-            {isDarkHero ? (
-              <span
-                className="font-heading block text-5xl font-black uppercase leading-none tracking-tight sm:text-6xl xl:text-7xl"
-                style={{
-                  backgroundImage: `linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, ${secondaryAccent} 100%)`,
-                  WebkitBackgroundClip: 'text',
-                  backgroundClip: 'text',
-                  color: 'transparent',
-                }}
-              >
-                {config.theme.brandName || 'SMART LOAN'}
-              </span>
-            ) : (
-              <span className="sl-title-3d block text-5xl uppercase leading-none sm:text-6xl xl:text-7xl">
-                {config.theme.brandName || 'SMART LOAN'}
-              </span>
-            )}
+          {/* Mobile: Animated Logo උඩින්ම, ඊට යටින් SMART LOAN */}
+          <div className="mt-6 flex flex-col items-center gap-4 lg:hidden">
+            <Logo3DShowcase darkStage={isDarkHero} />
+            <div>{brandTitle}</div>
           </div>
+
+          {/* Desktop: SMART LOAN */}
+          <div className="mt-5 hidden lg:block">{brandTitle}</div>
 
           <h1
             className={`mt-4 text-2xl font-light leading-snug tracking-normal sm:text-3xl lg:text-[2.15rem] lg:leading-snug ${
@@ -133,9 +140,11 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Side: Extruded 3D Logo Stage + Loan Snapshot Card */}
+        {/* Right Side: Desktop 3D Logo Stage + Loan Snapshot Card (Mobile: Snapshot Card only) */}
         <div className="lg:col-span-5 flex flex-col items-center gap-6">
-          <Logo3DShowcase darkStage={isDarkHero} />
+          <div className="hidden w-full lg:flex lg:justify-center">
+            <Logo3DShowcase darkStage={isDarkHero} />
+          </div>
 
           {config.hero.heroImageUrl ? (
             <div className="sl-card-radius w-full overflow-hidden border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
