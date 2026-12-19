@@ -3,6 +3,7 @@ import { Download, Plus, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { LOGO_3D_STYLES, SITE_TEMPLATES } from '../../config/templates';
 import type {
+  AdminAccount,
   AdminRole,
   BodyFontOption,
   HeadingFontOption,
@@ -204,7 +205,7 @@ export const SiteDetailsTab: React.FC<{ onNotify: (msg: string) => void }> = ({ 
                 ...prev,
                 securityNotice: {
                   ...prev.securityNotice,
-                  message: { ...prev.securityNotice.message, [editLang]: e.target.value },
+                  message: { ...prev.securityNotice, [editLang]: e.target.value },
                 },
               }))
             }
@@ -669,19 +670,26 @@ export const UsersAndBackupTab: React.FC<{ onNotify: (msg: string) => void }> = 
 
   const handleAddAccount = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newUser.trim() || !newPass.trim()) return;
+    const trimmedUser = newUser.trim();
+    if (!trimmedUser || !newPass.trim()) return;
+
+    const salt =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID().replace(/-/g, '')
+        : `${Date.now().toString(16)}${Math.random().toString(16).slice(2)}`;
+
+    const newAccount: AdminAccount = {
+      id: `acc-${Date.now()}`,
+      username: trimmedUser,
+      displayName: newName.trim() || trimmedUser,
+      role: newRole,
+      passwordHash: newPass,
+      salt,
+    };
+
     setConfig((prev) => ({
       ...prev,
-      adminAccounts: [
-        ...prev.adminAccounts,
-        {
-          id: `acc-${Date.now()}`,
-          username: newUser.trim(),
-          password: newPass,
-          displayName: newName.trim() || newUser.trim(),
-          role: newRole,
-        },
-      ],
+      adminAccounts: [...prev.adminAccounts, newAccount],
     }));
     setNewUser('');
     setNewPass('');
