@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Eye, EyeOff, Lock, Shield, ShieldCheck, User } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lock, User } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { BrandLogo } from '../BrandLogo';
 
@@ -7,8 +7,6 @@ export const AdminLogin: React.FC = () => {
   const {
     loginAdmin,
     closeAdminPortal,
-    createAdminAccount,
-    config,
     needsInitialSetup,
     setupInitialSuperAdmin,
   } = useSite();
@@ -19,20 +17,6 @@ export const AdminLogin: React.FC = () => {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
-  const ensurePreviewAccount = async (
-    user: string,
-    pass: string,
-    role: 'admin' | 'super_admin',
-    name: string
-  ) => {
-    const exists = config.adminAccounts.some(
-      (acc) => acc.username.trim().toLowerCase() === user.toLowerCase()
-    );
-    if (!exists) {
-      await createAdminAccount(user, pass, name, role);
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -59,25 +43,6 @@ export const AdminLogin: React.FC = () => {
       }
     } catch {
       setError('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fillAndEnsure = async (
-    user: string,
-    pass: string,
-    role: 'admin' | 'super_admin',
-    name: string
-  ) => {
-    setError('');
-    setLoading(true);
-    try {
-      await ensurePreviewAccount(user, pass, role, name);
-      setUsername(user);
-      setPassword(pass);
-    } catch {
-      setError('Could not prepare preview account.');
     } finally {
       setLoading(false);
     }
@@ -162,10 +127,6 @@ export const AdminLogin: React.FC = () => {
               {loading ? 'Creating...' : 'Create Super Admin & Enter'}
             </button>
           </form>
-
-          <p className="mt-4 text-[11px] leading-relaxed text-slate-400">
-            After this, you can also use the preview accounts (admin / superadmin) from the login screen.
-          </p>
         </div>
       </div>
     );
@@ -256,46 +217,6 @@ export const AdminLogin: React.FC = () => {
             {loading ? 'Signing in...' : 'Sign In to Dashboard'}
           </button>
         </form>
-
-        <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            Frontend Preview Accounts (Click to Fill)
-          </div>
-          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => fillAndEnsure('admin', 'admin123', 'admin', 'Admin')}
-              className="flex flex-col items-start rounded-lg border border-emerald-200 bg-white p-2.5 text-left transition hover:border-emerald-400 disabled:opacity-60"
-            >
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
-                <Shield className="h-3.5 w-3.5" />
-                Admin
-              </span>
-              <span className="mt-0.5 text-[11px] text-slate-500">admin / admin123</span>
-              <span className="mt-1 text-[10px] text-slate-400">Photos, News, Branch Info</span>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() =>
-                fillAndEnsure('superadmin', 'super123', 'super_admin', 'Super Admin')
-              }
-              className="flex flex-col items-start rounded-lg border border-blue-200 bg-white p-2.5 text-left transition hover:border-blue-500 disabled:opacity-60"
-            >
-              <span className="inline-flex items-center gap-1 text-xs font-extrabold text-blue-700">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                Super Admin
-              </span>
-              <span className="mt-0.5 text-[11px] text-slate-500">superadmin / super123</span>
-              <span className="mt-1 text-[10px] text-slate-400">Full Site, Theme, Branches</span>
-            </button>
-          </div>
-          <p className="mt-2.5 text-[11px] leading-relaxed text-slate-400">
-            Click a card once to create the account in this browser, then press Sign In.
-          </p>
-        </div>
       </div>
     </div>
   );
