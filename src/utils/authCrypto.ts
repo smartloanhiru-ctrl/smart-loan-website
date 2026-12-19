@@ -1,3 +1,5 @@
+import { supabase } from '../lib/supabase';
+
 export function generateSalt(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
@@ -48,35 +50,36 @@ export async function signInWithSupabase(
   email: string,
   password: string
 ): Promise<{ ok: boolean; displayName?: string; role?: 'admin' | 'super_admin'; error?: string }> {
-  const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-  if (!url || !anonKey) {
+  if (!supabase) {
     return { ok: false, error: 'Supabase is not configured.' };
   }
 
   try {
-    const res = await fetch(`${url.replace(/\/$/, '')}/auth/v1/token?grant_type=password`, {
-      method: 'POST',
-      headers: {
-        apikey: anonKey,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ email, password }),
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
     });
-    const data = await res.json();
-    if (!res.ok) {
-      return { ok: false, error: data.error_description || data.msg || 'Invalid credentials' };
+
+    if (error || !data.user) {
+      return { ok: false, error: error?.message || 'Invalid credentials' };
     }
-    const userMeta = data.user?.user_metadata || {};
-    const appMeta = data.user?.app_metadata || {};
+
+    const userMeta = data.user.user_metadata || {};
+    const appMeta = data.user.app_metadata || {};
     const role =
       appMeta.role === 'super_admin' || userMeta.role === 'super_admin' ? 'super_admin' : 'admin';
+
     return {
       ok: true,
-      displayName: userMeta.display_name || data.user?.email || email,
+      displayName: userMeta.display_name || data.user.email || email,
       role,
     };
   } catch {
     return { ok: false, error: 'Network error connecting to authentication server.' };
   }
+}
+
+export async function signOutFromSupabase(): Promise<void> {
+  if (!supabase) return;
+  await supabase.auth.signOut();
 }
