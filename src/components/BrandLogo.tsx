@@ -28,19 +28,19 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
 
   if (activeLogoSrc && !imgFailed) {
     return (
-      <div className="flex items-center gap-2.5 min-w-0">
+      <div className="flex flex-row items-center gap-2 min-w-0 shrink-0">
         <img
           src={activeLogoSrc}
           alt={brandName}
           onError={() => setImgFailed(true)}
-          className={`h-10 w-auto max-w-[170px] object-contain rounded-md sm:h-11 ${animClass} ${
+          className={`h-9 w-auto max-w-[110px] shrink-0 object-contain rounded-md sm:h-11 sm:max-w-[170px] ${animClass} ${
             inverted ? 'bg-white/95 px-2 py-1' : ''
           }`}
         />
         {showBrandTextWithLogo && (
-          <div className="leading-tight">
+          <div className="min-w-0 leading-tight">
             <div
-              className={`font-heading font-extrabold tracking-tight text-lg ${
+              className={`whitespace-nowrap font-heading font-extrabold tracking-tight text-sm sm:text-lg ${
                 inverted ? 'text-white' : 'text-slate-900'
               }`}
             >
@@ -48,7 +48,7 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
             </div>
             {taglineSinhala && (
               <div
-                className={`text-[10px] font-medium ${
+                className={`hidden whitespace-nowrap text-[10px] font-medium sm:block ${
                   inverted ? 'text-slate-300' : 'text-slate-500'
                 }`}
               >
@@ -62,7 +62,7 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
   }
 
   return (
-    <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+    <div className="flex flex-row items-center gap-2 min-w-0 shrink-0 sm:gap-2.5">
       <svg
         width="44"
         height="28"
@@ -94,9 +94,9 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
           strokeLinejoin="round"
         />
       </svg>
-      <div className="leading-none">
+      <div className="min-w-0 leading-none">
         <div
-          className={`font-heading font-extrabold tracking-tight text-lg sm:text-xl ${
+          className={`whitespace-nowrap font-heading font-extrabold tracking-tight text-sm sm:text-xl ${
             inverted ? 'text-white' : 'text-slate-900'
           }`}
         >
@@ -104,7 +104,7 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
         </div>
         {taglineSinhala && (
           <div
-            className="mt-0.5 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold text-white"
+            className="mt-0.5 hidden rounded-full px-2 py-0.5 text-[10px] font-semibold text-white sm:inline-block"
             style={{
               background: `linear-gradient(90deg, ${accentColor}, ${secondaryAccent})`,
             }}
