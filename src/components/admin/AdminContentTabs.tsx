@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Lock, MapPin, Plus, Trash2, Upload } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
-import { ImageUploadField, readFileAsDataUrl } from './AdminMediaHelpers';
+import { uploadImageSmart } from '../../lib/supabase';
+import { ImageUploadField } from './AdminMediaHelpers';
 
 export const OffersAndNewsTab: React.FC<{ onNotify: (msg: string) => void }> = ({ onNotify }) => {
   const { config, setConfig } = useSite();
+  const [uploadingGalleryIdx, setUploadingGalleryIdx] = useState<number | null>(null);
 
   const handleGalleryUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
@@ -12,15 +14,28 @@ export const OffersAndNewsTab: React.FC<{ onNotify: (msg: string) => void }> = (
   ) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
-    const dataUrls = await Promise.all(files.map(readFileAsDataUrl));
-    setConfig((prev) => {
-      const next = [...prev.news];
-      const item = next[newsIdx];
-      next[newsIdx] = { ...item, gallery: [...item.gallery, ...dataUrls] };
-      return { ...prev, news: next };
-    });
-    onNotify(`Added ${files.length} gallery photo(s)!`);
-    e.target.value = '';
+    setUploadingGalleryIdx(newsIdx);
+    try {
+      const results = await Promise.all(
+        files.map((file) => uploadImageSmart(file, 'news-gallery'))
+      );
+      const urls = results.map((r) => r.url);
+      const anyWarning = results.some((r) => r.warning);
+      setConfig((prev) => {
+        const next = [...prev.news];
+        const item = next[newsIdx];
+        next[newsIdx] = { ...item, gallery: [...item.gallery, ...urls] };
+        return { ...prev, news: next };
+      });
+      onNotify(
+        anyWarning
+          ? `Added ${files.length} gallery photo(s), but cloud upload failed for some — check Supabase Storage bucket.`
+          : `Added ${files.length} gallery photo(s)!`
+      );
+    } finally {
+      setUploadingGalleryIdx(null);
+      e.target.value = '';
+    }
   };
 
   return (
@@ -146,6 +161,7 @@ export const OffersAndNewsTab: React.FC<{ onNotify: (msg: string) => void }> = (
               <ImageUploadField
                 label="Offer Banner Image"
                 imageUrl={offer.imageUrl}
+                folder="offers"
                 onUpload={(dataUrl) => {
                   setConfig((prev) => {
                     const next = [...prev.offers];
@@ -328,6 +344,7 @@ export const OffersAndNewsTab: React.FC<{ onNotify: (msg: string) => void }> = (
                 <ImageUploadField
                   label="Cover Photo"
                   imageUrl={item.coverImage}
+                  folder="news-cover"
                   onUpload={(dataUrl) => {
                     setConfig((prev) => {
                       const next = [...prev.news];
@@ -352,15 +369,22 @@ export const OffersAndNewsTab: React.FC<{ onNotify: (msg: string) => void }> = (
                     <span className="text-xs font-bold text-slate-700">
                       Gallery Photos ({item.gallery.length})
                     </span>
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white hover:bg-slate-800">
+                    <label
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white ${
+                        uploadingGalleryIdx === idx
+                          ? 'cursor-not-allowed bg-slate-400'
+                          : 'bg-slate-900 hover:bg-slate-800'
+                      }`}
+                    >
                       <Upload className="h-3.5 w-3.5" />
-                      <span>Upload Photos</span>
+                      <span>{uploadingGalleryIdx === idx ? 'Uploading…' : 'Upload Photos'}</span>
                       <input
                         type="file"
                         accept="image/*"
                         multiple
                         className="hidden"
                         onChange={(e) => handleGalleryUpload(e, idx)}
+                        disabled={uploadingGalleryIdx === idx}
                       />
                     </label>
                   </div>
@@ -873,6 +897,7 @@ export const DirectorsTab: React.FC<{
             <ImageUploadField
               label="Director Photo"
               imageUrl={director.photoUrl}
+              folder="directors"
               onUpload={(dataUrl) => {
                 setConfig((prev) => {
                   const next = [...prev.directors];

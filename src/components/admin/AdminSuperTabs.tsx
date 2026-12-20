@@ -158,6 +158,7 @@ export const SiteDetailsTab: React.FC<{ onNotify: (msg: string) => void }> = ({ 
         <ImageUploadField
           label="Hero Cover Image (Optional — replaces Quick Loan Snapshot card)"
           imageUrl={config.hero.heroImageUrl}
+          folder="hero"
           onUpload={(dataUrl) => {
             setConfig((prev) => ({
               ...prev,
@@ -219,6 +220,7 @@ export const SiteDetailsTab: React.FC<{ onNotify: (msg: string) => void }> = ({ 
           <ImageUploadField
             label="Official Notice Poster (Optional modal image)"
             imageUrl={config.securityNotice.posterImageUrl}
+            folder="notices"
             onUpload={(dataUrl) => {
               setConfig((prev) => ({
                 ...prev,
@@ -415,6 +417,7 @@ export const BrandAndThemeTab: React.FC<{ onNotify: (msg: string) => void }> = (
         <ImageUploadField
           label="Custom Logo PNG"
           imageUrl={config.theme.logoDataUrl}
+          folder="logo"
           onUpload={(dataUrl) => {
             setConfig((prev) => ({
               ...prev,

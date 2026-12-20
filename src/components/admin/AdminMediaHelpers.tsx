@@ -1,5 +1,6 @@
-import React from 'react';
-import { Image as ImageIcon, Trash2, Upload } from 'lucide-react';
+import React, { useState } from 'react';
+import { AlertTriangle, Image as ImageIcon, Loader2, Trash2, Upload } from 'lucide-react';
+import { uploadImageSmart } from '../../lib/supabase';
 
 export function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -16,6 +17,7 @@ interface ImageUploadFieldProps {
   onUpload: (dataUrl: string) => void;
   onDelete: () => void;
   emptyHint?: string;
+  folder?: string;
 }
 
 export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
@@ -24,13 +26,26 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
   onUpload,
   onDelete,
   emptyHint = 'No image uploaded yet',
+  folder = 'uploads',
 }) => {
+  const [isUploading, setIsUploading] = useState(false);
+  const [warning, setWarning] = useState('');
+
   const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const dataUrl = await readFileAsDataUrl(file);
-    onUpload(dataUrl);
-    e.target.value = '';
+    setWarning('');
+    setIsUploading(true);
+    try {
+      const { url, warning: uploadWarning } = await uploadImageSmart(file, folder);
+      onUpload(url);
+      if (uploadWarning) setWarning(uploadWarning);
+    } catch {
+      setWarning('Could not read or upload this image. Please try a different file.');
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
+    }
   };
 
   return (
@@ -38,15 +53,32 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-bold text-slate-700">{label}</span>
         <div className="flex items-center gap-2">
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-slate-800">
-            <Upload className="h-3.5 w-3.5" />
-            <span>{imageUrl ? 'Replace Photo' : 'Upload Photo'}</span>
-            <input type="file" accept="image/*" className="hidden" onChange={handleFile} />
+          <label
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold text-white transition ${
+              isUploading ? 'cursor-not-allowed bg-slate-400' : 'bg-slate-900 hover:bg-slate-800'
+            }`}
+          >
+            {isUploading ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Upload className="h-3.5 w-3.5" />
+            )}
+            <span>{isUploading ? 'Uploading…' : imageUrl ? 'Replace Photo' : 'Upload Photo'}</span>
+            <input
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleFile}
+              disabled={isUploading}
+            />
           </label>
           {imageUrl && (
             <button
               type="button"
-              onClick={onDelete}
+              onClick={() => {
+                setWarning('');
+                onDelete();
+              }}
               className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-bold text-rose-600 hover:bg-rose-50"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -68,6 +100,13 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
         <div className="mt-3 flex items-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white px-3 py-4 text-xs text-slate-400">
           <ImageIcon className="h-4 w-4 shrink-0" />
           <span>{emptyHint}</span>
+        </div>
+      )}
+
+      {warning && (
+        <div className="mt-2.5 flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-[11px] font-semibold text-amber-800">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          <span>{warning}</span>
         </div>
       )}
     </div>
