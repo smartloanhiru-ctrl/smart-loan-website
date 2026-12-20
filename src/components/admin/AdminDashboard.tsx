@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Award, CheckCircle2, ExternalLink, FileText, ImagePlus, LayoutDashboard, Lock, LogOut, MapPin, Palette, Shield, ShieldCheck, Users } from 'lucide-react';
+import { Award, CheckCircle2, ExternalLink, FileText, ImagePlus, LayoutDashboard, Lock, LogOut, MapPin, Palette, Shield, ShieldCheck, Users, AlertTriangle, Cloud } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { BrandLogo } from '../BrandLogo';
 import { BranchesAndContactTab, DirectorsTab, OffersAndNewsTab } from './AdminContentTabs';
 import { BrandAndThemeTab, SiteDetailsTab, UsersAndBackupTab } from './AdminSuperTabs';
+import { isSupabaseConfigured } from '../../lib/supabase';
 
 type DashboardTab = 'overview' | 'media' | 'branches' | 'directors' | 'site' | 'brand' | 'users';
 
@@ -178,6 +179,46 @@ export const AdminDashboard: React.FC = () => {
                     </span>
                   </li>
                 </ul>
+              </div>
+
+              {/* Supabase Status Card */}
+              <div className={`rounded-2xl border ${isSupabaseConfigured ? 'border-emerald-200 bg-emerald-50' : 'border-amber-200 bg-amber-50'} p-6 shadow-sm`}>
+                <h2 className="font-heading text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  {isSupabaseConfigured ? (
+                    <>
+                      <Cloud className="h-5 w-5 text-emerald-600" />
+                      <span>Cloud Storage: Configured</span>
+                    </>
+                  ) : (
+                    <>
+                      <AlertTriangle className="h-5 w-5 text-amber-600" />
+                      <span>Cloud Storage: Not Configured</span>
+                    </>
+                  )}
+                </h2>
+                <div className="mt-4 text-sm">
+                  {isSupabaseConfigured ? (
+                    <p className="text-emerald-800">
+                      Your images will be uploaded to Supabase cloud storage and visible to all visitors.
+                    </p>
+                  ) : (
+                    <div className="space-y-3 text-amber-800">
+                      <p>
+                        <strong>Image uploads will only work locally</strong> — photos won't be visible to other visitors until you configure Supabase.
+                      </p>
+                      <div className="rounded-lg bg-amber-100 p-3 text-xs">
+                        <p className="font-bold mb-1">To fix this:</p>
+                        <ol className="list-decimal pl-4 space-y-1">
+                          <li>Create a Supabase project at <a href="https://supabase.com" target="_blank" className="underline font-bold">supabase.com</a></li>
+                          <li>Create a bucket named <code className="bg-amber-200 px-1 py-0.5 rounded">site-media</code> in Storage</li>
+                          <li>Make the bucket <strong>public</strong></li>
+                          <li>Add <code className="bg-amber-200 px-1 py-0.5 rounded">VITE_SUPABASE_URL</code> and <code className="bg-amber-200 px-1 py-0.5 rounded">VITE_SUPABASE_ANON_KEY</code> to your <code className="bg-amber-200 px-1 py-0.5 rounded">.env</code> file</li>
+                          <li>Restart the development server</li>
+                        </ol>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
+import { Menu, X, Phone, Settings } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { UI_LABELS } from '../config/uiLabels';
 import type { Language } from '../types/site';
@@ -80,6 +80,14 @@ export const Header: React.FC = () => {
             <span>{config.contact.primaryPhone}</span>
           </a>
 
+          <a
+            href="#/admin"
+            className="hidden items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 shadow-sm transition hover:bg-slate-50 sm:inline-flex"
+          >
+            <Settings className="h-3.5 w-3.5" />
+            <span>Customize & Upload</span>
+          </a>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -105,6 +113,14 @@ export const Header: React.FC = () => {
                 {item.label}
               </a>
             ))}
+            <a
+              href="#/admin"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-2"
+            >
+              <Settings className="h-4 w-4" />
+              <span>Customize & Upload</span>
+            </a>
           </div>
         </div>
       )}
