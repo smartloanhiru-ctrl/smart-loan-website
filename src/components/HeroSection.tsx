@@ -50,17 +50,6 @@ export const HeroSection: React.FC = () => {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Side */}
         <div className="lg:col-span-7 text-center lg:text-left">
-          <div
-            className={
-              isDarkHero
-                ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sky-200 backdrop-blur-sm'
-                : 'sl-hero-badge'
-            }
-          >
-            <ShieldCheck className={`h-4 w-4 ${isDarkHero ? 'text-sky-300' : 'text-pink-600'}`} />
-            <span>{t(config.hero.badge)}</span>
-          </div>
-
           {/* Mobile: Animated Logo උඩින්ම, ඊට යටින් SMART LOAN */}
           <div className="mt-6 flex flex-col items-center gap-4 lg:hidden">
             <Logo3DShowcase darkStage={isDarkHero} />
@@ -69,6 +58,20 @@ export const HeroSection: React.FC = () => {
 
           {/* Desktop: SMART LOAN */}
           <div className="mt-5 hidden lg:block">{brandTitle}</div>
+
+          {/* Badge under SMART LOAN */}
+          <div className="mt-4">
+            <div
+              className={
+                isDarkHero
+                  ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sky-200 backdrop-blur-sm'
+                  : 'sl-hero-badge'
+              }
+            >
+              <ShieldCheck className={`h-4 w-4 ${isDarkHero ? 'text-sky-300' : 'text-pink-600'}`} />
+              <span>{t(config.hero.badge)}</span>
+            </div>
+          </div>
 
           <h1
             className={`mt-4 text-2xl font-light leading-snug tracking-normal sm:text-3xl lg:text-[2.15rem] lg:leading-snug ${
