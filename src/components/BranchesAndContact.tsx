@@ -4,7 +4,6 @@ import {
   Clock,
   ExternalLink,
   Mail,
-  MapPin,
   MessageCircle,
   Phone,
   Send,
@@ -12,6 +11,80 @@ import {
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { UI_LABELS } from '../config/uiLabels';
+
+/* Branch network artwork: calm gradient, linked branches, new location pin */
+const BRANCH_CSS = `
+.br-bg { background: linear-gradient(160deg,#eef5ff 0%,#eef0ff 45%,#f5efff 100%); }
+.br-ring { position:absolute; left:50%; top:45%; width:900px; height:900px; margin:-450px 0 0 -450px; border-radius:9999px;
+  border:1px solid rgba(99,102,241,.22); animation: br-ring 12s linear infinite; opacity:0; }
+@keyframes br-ring { 0% { transform:scale(.15); opacity:0 } 20% { opacity:1 } 100% { transform:scale(1.4); opacity:0 } }
+.br-dash { stroke-dasharray:6 10; animation: br-dash 2.4s linear infinite; }
+@keyframes br-dash { to { stroke-dashoffset:-32 } }
+.br-node { transform-box:fill-box; transform-origin:center; animation: br-node 3s ease-out infinite; }
+@keyframes br-node { 0% { transform:scale(1); opacity:.7 } 100% { transform:scale(2.8); opacity:0 } }
+.br-pin { animation: br-bob 2.8s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgba(67,56,202,.35)); }
+@keyframes br-bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+.br-shadow { animation: br-shadow 2.8s ease-in-out infinite; }
+@keyframes br-shadow { 0%,100% { transform:scale(1); opacity:.45 } 50% { transform:scale(.65); opacity:.25 } }
+.br-card { transition: transform .25s ease, box-shadow .25s ease; }
+.br-card:hover { transform:translateY(-8px); box-shadow:0 28px 44px -24px rgba(67,56,202,.45); }
+@media (prefers-reduced-motion: reduce) { .br-ring,.br-dash,.br-node,.br-pin,.br-shadow { animation:none } .br-travel { display:none } }
+`;
+
+const BranchPin: React.FC<{ delay: number }> = ({ delay }) => (
+  <div className="relative h-16 w-14 shrink-0" aria-hidden="true">
+    <span
+      className="br-shadow absolute bottom-0 left-3 h-2 w-8 rounded-full bg-indigo-900/50 blur-[2px]"
+      style={{ animationDelay: `${delay}s` }}
+    />
+    <svg className="br-pin absolute left-1 top-0 h-14 w-12" viewBox="0 0 48 56" style={{ animationDelay: `${delay}s` }}>
+      <defs>
+        <linearGradient id="br-pin-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#38bdf8" />
+          <stop offset="50%" stopColor="#4f46e5" />
+          <stop offset="100%" stopColor="#c026d3" />
+        </linearGradient>
+      </defs>
+      <path d="M24 2C12.4 2 4 10.6 4 21.6 4 35 24 54 24 54s20-19 20-32.4C44 10.6 35.6 2 24 2Z" fill="url(#br-pin-grad)" />
+      <path d="M10 19C11 11 17 6.5 25 6.5" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <circle cx="24" cy="22" r="11" fill="#fff" />
+      {/* little branch office */}
+      <path d="M16.5 20.5 24 15.5l7.5 5v1h-15Z M18.5 23h2.5v5h-2.5Z M22.8 23h2.5v5h-2.5Z M27 23h2.5v5H27Z M17 29h14v1.6H17Z" fill="#4338ca" />
+    </svg>
+  </div>
+);
+
+/* Arcs joining the four card columns, with light travelling out from head office */
+const LINKS = [
+  'M150 100 Q300 30 450 100',
+  'M150 100 Q450 -30 750 100',
+  'M150 100 Q600 -88 1050 100',
+];
+
+const NetworkMap: React.FC = () => (
+  <svg className="mt-6 hidden w-full lg:block" viewBox="0 0 1200 120" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="br-line" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="1050" y2="0">
+        <stop offset="0%" stopColor="#2563eb" />
+        <stop offset="100%" stopColor="#9333ea" />
+      </linearGradient>
+    </defs>
+    {LINKS.map((d, i) => (
+      <g key={d}>
+        <path className="br-dash" d={d} stroke="url(#br-line)" strokeWidth="2.5" strokeLinecap="round" />
+        <circle className="br-travel" r="6" fill="#c026d3">
+          <animateMotion dur={`${2.6 + i * 0.6}s`} repeatCount="indefinite" path={d} />
+        </circle>
+      </g>
+    ))}
+    {[150, 450, 750, 1050].map((x, i) => (
+      <g key={x}>
+        <circle className="br-node" cx={x} cy="100" r="9" fill="#6366f1" style={{ animationDelay: `${i * 0.5}s` }} />
+        <circle cx={x} cy="100" r={i === 0 ? 11 : 8} fill="#4f46e5" stroke="#fff" strokeWidth="3" />
+      </g>
+    ))}
+  </svg>
+);
 
 export const BranchesAndContact: React.FC = () => {
   const { config, language, t, selectedLoanNote, setSelectedLoanNote } = useSite();
@@ -47,8 +120,12 @@ export const BranchesAndContact: React.FC = () => {
   return (
     <>
       {/* Branches */}
-      <section id="branches" className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section id="branches" className="br-bg relative overflow-hidden py-16 sm:py-20">
+        <style>{BRANCH_CSS}</style>
+        {[0, 4, 8].map((d) => (
+          <span key={d} className="br-ring" style={{ animationDelay: `${d}s` }} aria-hidden="true" />
+        ))}
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span
               className="inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider"
@@ -59,26 +136,23 @@ export const BranchesAndContact: React.FC = () => {
             >
               {branchLabels.eyebrow}
             </span>
-            <h2 className="font-heading mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+            <h2 className="mt-3 text-3xl text-slate-900 sm:text-4xl">
               {branchLabels.heading}
             </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">{branchLabels.subheading}</p>
+            <p className="mt-3 text-sm font-medium text-slate-700 sm:text-base">{branchLabels.subheading}</p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {config.branches.map((branch) => (
+          {config.branches.length === 4 && <NetworkMap />}
+
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-2 lg:grid-cols-4">
+            {config.branches.map((branch, index) => (
               <div
                 key={branch.id}
-                className="sl-card-radius flex flex-col justify-between border border-slate-200 bg-slate-50/70 p-5 shadow-sm transition hover:border-slate-300 hover:bg-white hover:shadow-md"
+                className="br-card sl-card-radius flex flex-col justify-between border border-white bg-white/90 p-5 shadow-lg shadow-indigo-900/5"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <div
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white"
-                      style={{ backgroundColor: config.theme.primaryColor }}
-                    >
-                      <MapPin className="h-4 w-4" />
-                    </div>
+                    <BranchPin delay={index * -0.7} />
                     {branch.isHeadOffice && (
                       <span
                         className="rounded-full px-2.5 py-0.5 text-[11px] font-bold text-white"
