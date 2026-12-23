@@ -173,15 +173,15 @@ export const UI_LABELS: Record<
     },
     directors: {
       eyebrow: 'Leadership Team',
-      heading: 'Our Board of Directors',
+      heading: 'Founding Leadership',
       subheading: 'Meet the experienced leadership guiding SMART LOAN with integrity, transparency, and community trust.',
-      navLabel: 'Board of Directors',
+      navLabel: 'Founding Leadership',
     },
     managers: {
       eyebrow: 'Management Team',
-      heading: 'Our Managers',
+      heading: 'Branch Leadership',
       subheading: 'Dedicated branch, recovery, and operations managers serving our customers every day.',
-      navLabel: 'Our Managers',
+      navLabel: 'Branch Leadership',
     },
     contact: {
       eyebrow: 'Get in Touch',
@@ -277,15 +277,15 @@ export const UI_LABELS: Record<
     },
     directors: {
       eyebrow: 'නායකත්ව මණ්ඩලය',
-      heading: 'අපගේ අධ්‍යක්ෂ මණ්ඩලය',
+      heading: 'ආරම්භක නායකත්වය',
       subheading: 'විනිවිදභාවය, විශ්වාසය සහ වගකීමෙන් යුතුව SMART LOAN මෙහෙයවන අධ්‍යක්ෂ මණ්ඩලය.',
-      navLabel: 'අධ්‍යක්ෂ මණ්ඩලය',
+      navLabel: 'ආරම්භක නායකත්වය',
     },
     managers: {
       eyebrow: 'කළමනාකාරීත්වය',
-      heading: 'අපගේ කළමනාකරුවන්',
+      heading: 'ශාඛා නායකත්වය',
       subheading: 'ඔබට සුහදශීලී හා කාර්යක්ෂම සේවාවක් සපයන අපගේ ශාඛා, අයකිරීම් සහ මෙහෙයුම් කළමනාකරුවන්.',
-      navLabel: 'අපගේ කළමනාකරුවන්',
+      navLabel: 'ශාඛා නායකත්වය',
     },
     contact: {
       eyebrow: 'සම්බන්ධ වන්න',
@@ -381,15 +381,15 @@ export const UI_LABELS: Record<
     },
     directors: {
       eyebrow: 'தலைமைத்துவம்',
-      heading: 'எமது இயக்குநர்கள் குழு',
+      heading: 'நிறுவனத் தலைமை',
       subheading: 'நம்பிக்கை மற்றும் வெளிப்படைத்தன்மையுடன் SMART LOAN ஐ வழிநடத்தும் எமது இயக்குநர்கள்.',
-      navLabel: 'இயக்குநர்கள் குழு',
+      navLabel: 'நிறுவனத் தலைமை',
     },
     managers: {
       eyebrow: 'முகாமைத்துவ குழு',
-      heading: 'எமது மேலாளர்கள்',
+      heading: 'கிளைத் தலைமை',
       subheading: 'கிளை, வசூல் மற்றும் செயல்பாட்டு சேவைகளை வழிநடத்தும் எமது அர்ப்பணிப்புள்ள மேலாளர்கள்.',
-      navLabel: 'எமது மேலாளர்கள்',
+      navLabel: 'கிளைத் தலைமை',
     },
     contact: {
       eyebrow: 'தொடர்பு கொள்ள',
