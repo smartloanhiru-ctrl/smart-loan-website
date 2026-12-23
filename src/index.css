@@ -405,10 +405,12 @@ html:lang(si) .font-heading {
   animation: sl-3d-coin 7s linear infinite;
 }
 
-.sl-3d-stage:hover .sl-3d-stack {
-  animation-play-state: paused;
-  transform: rotateX(0deg) rotateY(0deg) scale(1.07);
-  transition: transform 0.35s ease;
+/* keep spinning under the pointer; just grow a little */
+.sl-3d-stage {
+  transition: scale 0.35s ease;
+}
+.sl-3d-stage:hover {
+  scale: 1.05;
 }
 
 .sl-3d-pedestal-shadow {
