@@ -102,6 +102,53 @@ const FinanceBackdrop: React.FC = () => (
   </div>
 );
 
+/* 3D glass card: tilts toward the pointer, with a light spot that follows it */
+const WHY_CSS = `
+.why-wrap { perspective: 1100px; }
+.why-card { position:relative; height:100%; transform-style:preserve-3d;
+  transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));
+  transition: transform .18s ease-out, box-shadow .25s ease;
+  background: linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.28); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 0 -4px rgba(30,10,80,.45), 0 26px 40px -18px rgba(10,5,45,.75); }
+.why-card:hover { --lift:-10px; box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 14px 0 -5px rgba(30,10,80,.5), 0 44px 60px -22px rgba(10,5,45,.85); }
+.why-glow { position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .25s ease;
+  background: radial-gradient(260px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.28), transparent 65%); }
+.why-card:hover .why-glow { opacity:1; }
+.why-pop { transition: transform .25s ease; }
+.why-card:hover .why-pop { transform: translateZ(38px); }
+.why-card:hover .why-icon { transform: translateZ(60px) rotate(-8deg) scale(1.12); }
+@media (prefers-reduced-motion: reduce) { .why-card { transform:none !important } }
+`;
+
+const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const move = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const el = e.currentTarget;
+    const card = el.firstElementChild as HTMLElement;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--rx', `${(0.5 - y) * 16}deg`);
+    card.style.setProperty('--ry', `${(x - 0.5) * 16}deg`);
+    card.style.setProperty('--mx', `${x * 100}%`);
+    card.style.setProperty('--my', `${y * 100}%`);
+  };
+  const leave = (e: React.PointerEvent<HTMLDivElement>) => {
+    const card = e.currentTarget.firstElementChild as HTMLElement;
+    card.style.setProperty('--rx', '0deg');
+    card.style.setProperty('--ry', '0deg');
+  };
+  return (
+    <div className="why-wrap" onPointerMove={move} onPointerLeave={leave}>
+      <div className="why-card rounded-3xl p-7">
+        <span className="why-glow" aria-hidden="true" />
+        {children}
+      </div>
+    </div>
+  );
+};
+
 export const ServicesSection: React.FC = () => {
   const { config, language, t, setSelectedLoanNote } = useSite();
   const labels = UI_LABELS[language].services;
@@ -112,7 +159,7 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="services" className="relative border-t border-slate-200/80 bg-white py-16 sm:py-20">
+    <section id="services" className="relative border-t border-slate-200/80 bg-white pt-16 sm:pt-20">
       <FinanceBackdrop />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl rounded-[40px] px-2 text-center [background:radial-gradient(closest-side,rgba(255,255,255,0.95),rgba(255,255,255,0.7)_60%,transparent)]">
@@ -207,30 +254,35 @@ export const ServicesSection: React.FC = () => {
           ))}
         </div>
 
-        {/* Why Choose Smart Loan */}
-        <div className="mt-16">
-          <h3 className="font-heading text-center text-2xl font-extrabold text-slate-900">
+      </div>
+
+      {/* Why Choose Smart Loan */}
+      <div
+        className="relative mt-16 overflow-hidden py-16 text-white sm:py-20"
+        style={{ background: 'linear-gradient(125deg, #172554 0%, #1d4ed8 35%, #5b21b6 70%, #3b0764 100%)' }}
+      >
+        <style>{WHY_CSS}</style>
+        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-400/40 blur-3xl" aria-hidden="true" />
+        <div className="absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-fuchsia-500/35 blur-3xl" aria-hidden="true" />
+        <div className="absolute -right-24 top-1/4 h-80 w-80 rounded-full bg-violet-400/40 blur-3xl" aria-hidden="true" />
+
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h3 className="font-heading text-center text-2xl font-extrabold text-white drop-shadow sm:text-4xl">
             {labels.whyTitle}
           </h3>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
             {config.about.whyChoose.map((item, idx) => {
               const Icon = idx === 0 ? Zap : idx === 1 ? ShieldCheck : Sparkles;
               return (
-                <div
-                  key={item.id}
-                  className="sl-card-radius border border-slate-200 bg-white p-6 shadow-sm"
-                >
-                  <div
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-white"
-                    style={{ backgroundColor: config.theme.accentColor }}
-                  >
-                    <Icon className="h-5 w-5" />
+                <TiltCard key={item.id}>
+                  <div className="why-pop why-icon inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-purple-600 text-white shadow-lg shadow-purple-950/50">
+                    <Icon className="h-7 w-7" />
                   </div>
-                  <h4 className="font-heading mt-4 text-lg font-bold text-slate-900">
-                    {t(item.title)}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(item.desc)}</p>
-                </div>
+                  <h4 className="why-pop font-heading mt-5 text-xl font-bold text-white">{t(item.title)}</h4>
+                  <p className="why-pop mt-2 text-sm font-medium leading-relaxed text-blue-50 sm:text-base">
+                    {t(item.desc)}
+                  </p>
+                </TiltCard>
               );
             })}
           </div>
