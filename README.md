@@ -50,10 +50,28 @@ To enable image uploads to cloud storage:
 
 ## Deploying to GitHub Pages & Custom Domain (`www.smartloan.lk`)
 
-1. Push this folder to a GitHub repository (`main` branch).
+1. Push this folder to a GitHub repository (`main` branch) — repo: `smartloanhiru-ctrl/smart-loan-website`.
 2. In your GitHub repo, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 3. Add Supabase secrets in **Settings → Secrets and variables → Actions**:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
 4. The included `.github/workflows/deploy.yml` workflow will build and publish your site automatically.
-5. When ready to connect `www.smartloan.lk`, add your custom domain under **Settings → Pages → Custom domain** and point your DNS `CNAME` / `A` records to GitHub Pages.
+5. A `public/CNAME` file (containing `www.smartloan.lk`) is already included, so GitHub Pages will automatically
+   recognize the custom domain on every deploy. You can also set/verify it under
+   **Settings → Pages → Custom domain**.
+6. **Configure your DNS** at your domain registrar (e.g. wherever `smartloan.lk` was purchased) by adding these records:
+
+   | Type  | Host/Name | Value                     |
+   |-------|-----------|---------------------------|
+   | CNAME | `www`     | `smartloanhiru-ctrl.github.io` |
+   | A     | `@`       | `185.199.108.153`          |
+   | A     | `@`       | `185.199.109.153`          |
+   | A     | `@`       | `185.199.110.153`          |
+   | A     | `@`       | `185.199.111.153`          |
+
+   - The `CNAME` record makes `www.smartloan.lk` point to GitHub Pages.
+   - The 4 `A` records make the bare `smartloan.lk` (no `www`) redirect to the same site, in case visitors
+     type the domain without `www`.
+7. Wait for DNS propagation (can take a few minutes up to 24 hours), then check **Settings → Pages** — GitHub
+   will show a green checkmark once the domain is verified and HTTPS is issued automatically (free SSL certificate).
+8. Once verified, your site will be live at `https://www.smartloan.lk`.
