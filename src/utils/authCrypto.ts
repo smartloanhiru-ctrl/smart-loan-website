@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 export function generateSalt(): string {
   const bytes = new Uint8Array(16);
@@ -43,7 +43,7 @@ export async function verifyPasswordHash(
 }
 
 export function isSupabaseAuthConfigured(): boolean {
-  return Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+  return isSupabaseConfigured;
 }
 
 export async function signInWithSupabase(
