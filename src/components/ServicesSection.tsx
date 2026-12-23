@@ -17,6 +17,91 @@ function renderProductIcon(icon: LoanProduct['icon']) {
   }
 }
 
+/* Animated finance backdrop: growth chart, bars and floating coins in the logo colours */
+const FINANCE_CSS = `
+@keyframes fin-float { 0%,100% { transform: translateY(0) rotate(-6deg) } 50% { transform: translateY(-18px) rotate(8deg) } }
+@keyframes fin-bar { 0%,100% { transform: scaleY(.55) } 50% { transform: scaleY(1) } }
+@keyframes fin-draw { 0% { stroke-dashoffset: 1; opacity: 1 } 60%,88% { stroke-dashoffset: 0; opacity: 1 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes fin-drift { 0%,100% { transform: translate(0,0) } 50% { transform: translate(40px,26px) } }
+@keyframes fin-shine { to { background-position: 200% center } }
+.fin-coin { position:absolute; border-radius:9999px; color:#fff; font-weight:800;
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.35), 0 14px 26px -10px rgba(76,29,149,.55); animation: fin-float 6s ease-in-out infinite; }
+.fin-bar { transform-origin: bottom; transform-box: fill-box; animation: fin-bar 3.6s ease-in-out infinite; }
+.fin-line { stroke-dasharray: 1; animation: fin-draw 7s ease-in-out infinite; }
+.fin-blob { position:absolute; border-radius:9999px; filter: blur(70px); animation: fin-drift 14s ease-in-out infinite; }
+.fin-title { background-image: linear-gradient(90deg,#1d4ed8,#7e22ce,#db2777,#7e22ce,#1d4ed8); background-size:200% auto;
+  -webkit-background-clip:text; background-clip:text; color:transparent; animation: fin-shine 7s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .fin-coin,.fin-bar,.fin-line,.fin-blob,.fin-title { animation: none } }
+`;
+
+const COINS = [
+  { text: 'Rs', pos: 'left-[6%] top-16', size: 'h-16 w-16 text-xl', from: '#7e22ce', to: '#db2777', delay: '0s' },
+  { text: '%', pos: 'left-[15%] top-64', size: 'h-11 w-11 text-lg', from: '#1d4ed8', to: '#38bdf8', delay: '-2s' },
+  { text: 'Rs', pos: 'right-[7%] top-24', size: 'h-14 w-14 text-lg', from: '#1d4ed8', to: '#7e22ce', delay: '-3s' },
+  { text: '%', pos: 'right-[16%] top-72', size: 'h-12 w-12 text-xl', from: '#db2777', to: '#f472b6', delay: '-1s' },
+];
+
+const FinanceBackdrop: React.FC = () => (
+  <div className="pointer-events-none absolute inset-x-0 top-0 h-[430px] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_88%,transparent)]" aria-hidden="true">
+    <style>{FINANCE_CSS}</style>
+    <div className="fin-blob -left-20 top-0 h-72 w-72 bg-purple-400/30" />
+    <div className="fin-blob -right-16 top-10 h-80 w-80 bg-pink-400/25" style={{ animationDelay: '-5s' }} />
+    <div className="fin-blob left-1/3 top-72 h-64 w-64 bg-blue-400/20" style={{ animationDelay: '-9s' }} />
+
+    <svg className="absolute inset-0 h-full w-full max-sm:opacity-40" viewBox="0 0 1440 430" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="fin-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#1d4ed8" />
+          <stop offset="50%" stopColor="#7e22ce" />
+          <stop offset="100%" stopColor="#db2777" />
+        </linearGradient>
+      </defs>
+      {[100, 190, 280, 370].map((y) => (
+        <line key={y} x1="0" x2="1440" y1={y} y2={y} stroke="#6366f1" strokeOpacity="0.1" strokeDasharray="4 8" />
+      ))}
+      <path
+        className="fin-line"
+        pathLength={1}
+        d="M0 380 L150 320 L270 350 L420 270 L600 310 L760 240 L900 270 L1060 170 L1200 200 L1440 40"
+        stroke="url(#fin-grad)"
+        strokeWidth="4"
+        strokeOpacity="0.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+
+    {['left-4', 'right-4'].map((side) => (
+      <svg key={side} className={`absolute bottom-6 hidden h-44 w-56 lg:block ${side}`} viewBox="0 0 224 176">
+        {[50, 78, 68, 112, 150].map((h, i) => (
+          <rect
+            key={i}
+            className="fin-bar"
+            x={10 + i * 42}
+            y={176 - h}
+            width="26"
+            height={h}
+            rx="7"
+            fill={['#1d4ed8', '#4f46e5', '#7e22ce', '#a21caf', '#db2777'][i]}
+            fillOpacity="0.4"
+            style={{ animationDelay: `${i * -0.45}s` }}
+          />
+        ))}
+      </svg>
+    ))}
+
+    {COINS.map((c, i) => (
+      <span
+        key={i}
+        className={`fin-coin hidden items-center justify-center md:flex ${c.pos} ${c.size}`}
+        style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})`, animationDelay: c.delay }}
+      >
+        {c.text}
+      </span>
+    ))}
+  </div>
+);
+
 export const ServicesSection: React.FC = () => {
   const { config, language, t, setSelectedLoanNote } = useSite();
   const labels = UI_LABELS[language].services;
@@ -27,30 +112,25 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="services" className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <span
-            className="inline-block rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider"
-            style={{
-              backgroundColor: `${config.theme.accentColor}1a`,
-              color: config.theme.primaryColor,
-            }}
-          >
+    <section id="services" className="relative border-t border-slate-200/80 bg-white py-16 sm:py-20">
+      <FinanceBackdrop />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl rounded-[40px] px-2 text-center [background:radial-gradient(closest-side,rgba(255,255,255,0.95),rgba(255,255,255,0.7)_60%,transparent)]">
+          <span className="inline-block rounded-full bg-gradient-to-r from-blue-700 via-purple-700 to-pink-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
             {labels.eyebrow}
           </span>
-          <h2 className="font-heading mt-3 text-3xl font-extrabold text-slate-900 sm:text-4xl">
+          <h2 className="fin-title font-heading mt-3 pb-1 text-3xl font-extrabold leading-snug sm:text-5xl sm:leading-snug">
             {labels.heading}
           </h2>
-          <p className="mt-3 text-sm text-slate-600 sm:text-base">{labels.subheading}</p>
+          <p className="mt-2 text-sm font-semibold text-slate-800 sm:text-lg">{labels.subheading}</p>
         </div>
 
         {/* Loan Cards */}
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <div className="mt-16 grid gap-8 lg:mt-24 lg:grid-cols-2">
           {config.loanProducts.map((product) => (
             <div
               key={product.id}
-              className="sl-card-radius flex flex-col justify-between border border-slate-200 bg-slate-50/60 p-6 shadow-sm transition hover:border-slate-300 hover:shadow-md sm:p-8"
+              className="sl-card-radius flex flex-col justify-between border border-purple-100 bg-white/90 p-6 shadow-lg backdrop-blur-sm transition hover:border-purple-300 hover:shadow-md sm:p-8"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
