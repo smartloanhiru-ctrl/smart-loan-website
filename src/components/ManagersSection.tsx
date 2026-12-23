@@ -21,7 +21,7 @@ export const ManagersSection: React.FC = () => {
       <div className="sl-bg-hex sl-bg-hex-2" aria-hidden="true" />
       <div className="sl-bg-hex sl-bg-hex-3" aria-hidden="true" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold uppercase tracking-wider"
@@ -39,12 +39,12 @@ export const ManagersSection: React.FC = () => {
           <p className="mt-2 text-xs text-slate-600 sm:text-sm">{labels.subheading}</p>
         </div>
 
-        {/* Centered close-up hexagon portrait cards */}
-        <div className="mt-10 flex flex-wrap justify-center gap-5 sm:gap-6">
+        {/* All 7 close-up hexagon portrait cards in a single row on desktop */}
+        <div className="mt-10 flex flex-wrap justify-center gap-4 sm:gap-5 lg:flex-nowrap lg:gap-3 xl:gap-5">
           {config.managers.map((manager) => (
             <article
               key={manager.id}
-              className="group flex w-[calc(50%-0.75rem)] max-w-[168px] flex-col items-center text-center transition duration-300 hover:-translate-y-1.5 sm:w-[156px]"
+              className="group flex w-[calc(50%-0.5rem)] max-w-[156px] flex-col items-center text-center transition duration-300 hover:-translate-y-1.5 sm:w-[150px] lg:w-auto lg:min-w-0 lg:flex-1"
             >
               {/* Gradient Hexagon Border Frame */}
               <div

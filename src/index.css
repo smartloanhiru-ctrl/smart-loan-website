@@ -593,8 +593,8 @@ html[data-template='midnight-luxury'] .sl-managers-bg {
 
 /* Hexagon close-up portraits for Our Managers */
 .sl-hex-frame {
-  width: 138px;
-  height: 152px;
+  width: 132px;
+  height: 146px;
   clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
   display: flex;
   align-items: center;
@@ -609,13 +609,16 @@ html[data-template='midnight-luxury'] .sl-managers-bg {
 }
 
 .sl-hex-photo-closeup {
-  object-position: 64% 34%;
-  transform-origin: 64% 34%;
-  transform: scale(1.78);
+  object-position: 64% 38%;
+  transform-origin: 64% 33%;
+  transform: scale(1.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), object-position 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
 }
 
 .group:hover .sl-hex-photo-closeup {
+  object-position: 64% 32%;
   transform: scale(1.9);
+  filter: contrast(1.04) brightness(1.03);
 }
 
 /* Floating background hexagon shapes */
