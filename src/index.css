@@ -533,3 +533,60 @@ input[type='range'].sl-slider::-webkit-slider-thumb:hover {
 /* keep section tops clear of the sticky bar */
 section[id] { scroll-margin-top: 72px; }
 #home { scroll-margin-top: 0; }
+
+/* Subtle animated background for Our Managers section */
+.sl-managers-bg {
+  background: linear-gradient(120deg, #f8fafc 0%, #eff6ff 50%, #f1f5f9 100%);
+  background-size: 200% 200%;
+  animation: sl-managers-gradient 14s ease-in-out infinite;
+}
+
+@keyframes sl-managers-gradient {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.sl-managers-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(55px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.sl-managers-orb-1 {
+  width: 260px;
+  height: 260px;
+  top: -80px;
+  left: -60px;
+  background: radial-gradient(circle, #38bdf8, transparent 70%);
+  animation: sl-orb-drift-1 12s ease-in-out infinite;
+}
+
+.sl-managers-orb-2 {
+  width: 280px;
+  height: 280px;
+  bottom: -90px;
+  right: -60px;
+  background: radial-gradient(circle, #1d4ed8, transparent 70%);
+  animation: sl-orb-drift-2 16s ease-in-out infinite;
+}
+
+@keyframes sl-orb-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 35px) scale(1.12); }
+}
+
+@keyframes sl-orb-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-55px, -30px) scale(1.1); }
+}
+
+html[data-template='midnight-luxury'] .sl-managers-bg {
+  background: linear-gradient(120deg, #0b1120 0%, #0f1f3d 50%, #0f172a 100%);
+  background-size: 200% 200%;
+}

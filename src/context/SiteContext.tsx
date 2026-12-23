@@ -68,6 +68,10 @@ function normalizeSiteConfig(
       parsed.directors && parsed.directors.length > 0
         ? parsed.directors
         : DEFAULT_SITE_CONFIG.directors,
+    managers:
+      parsed.managers && parsed.managers.length > 0
+        ? parsed.managers
+        : DEFAULT_SITE_CONFIG.managers,
     videoAds: Array.isArray(parsed.videoAds) ? parsed.videoAds : DEFAULT_SITE_CONFIG.videoAds,
     photoGallery: Array.isArray(parsed.photoGallery)
       ? parsed.photoGallery

@@ -922,3 +922,174 @@ export const DirectorsTab: React.FC<{
     </div>
   );
 };
+
+export const ManagersTab: React.FC<{
+  isSuperAdmin: boolean;
+  onNotify: (msg: string) => void;
+}> = ({ isSuperAdmin, onNotify }) => {
+  const { config, setConfig } = useSite();
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg font-extrabold text-slate-900">
+            Management Team / Managers ({config.managers.length})
+          </h2>
+          <p className="text-xs text-slate-500">
+            Edit each manager&apos;s name, designation (Branch / Recovery / Operation Manager), and upload or replace their square photo.
+          </p>
+        </div>
+        {isSuperAdmin && (
+          <button
+            type="button"
+            onClick={() => {
+              setConfig((prev) => ({
+                ...prev,
+                managers: [
+                  ...prev.managers,
+                  {
+                    id: `manager-${Date.now()}`,
+                    name: { en: 'New Manager', si: 'නව කළමනාකරු', ta: 'புதிய மேலாளர்' },
+                    designation: { en: 'Designation', si: 'තනතුර', ta: 'பதவி' },
+                    photoUrl: '',
+                  },
+                ],
+              }));
+              onNotify('Added new manager card');
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-800"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>Add Manager</span>
+          </button>
+        )}
+      </div>
+
+      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+        {config.managers.map((manager, idx) => (
+          <div key={manager.id} className="space-y-3 rounded-xl border border-slate-200 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-700">
+                Manager #{idx + 1}
+              </span>
+              {isSuperAdmin && config.managers.length > 1 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfig((prev) => ({
+                      ...prev,
+                      managers: prev.managers.filter((m) => m.id !== manager.id),
+                    }));
+                    onNotify('Manager removed');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Delete</span>
+                </button>
+              )}
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="block text-[11px] font-bold text-slate-600">
+                Name (English)
+                <input
+                  type="text"
+                  value={manager.name.en}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.managers];
+                      next[idx] = { ...manager, name: { ...manager.name, en: e.target.value } };
+                      return { ...prev, managers: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-slate-900"
+                />
+              </label>
+              <label className="block text-[11px] font-bold text-slate-600">
+                Name (Sinhala)
+                <input
+                  type="text"
+                  value={manager.name.si}
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.managers];
+                      next[idx] = { ...manager, name: { ...manager.name, si: e.target.value } };
+                      return { ...prev, managers: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="block text-[11px] font-bold text-slate-600">
+                Designation / Role (English)
+                <input
+                  type="text"
+                  value={manager.designation.en}
+                  placeholder="e.g. Branch Manager — Gampaha"
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.managers];
+                      next[idx] = {
+                        ...manager,
+                        designation: { ...manager.designation, en: e.target.value },
+                      };
+                      return { ...prev, managers: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+              <label className="block text-[11px] font-bold text-slate-600">
+                Designation / Role (Sinhala)
+                <input
+                  type="text"
+                  value={manager.designation.si}
+                  placeholder="උදා: ශාඛා කළමනාකරු — ගම්පහ"
+                  onChange={(e) =>
+                    setConfig((prev) => {
+                      const next = [...prev.managers];
+                      next[idx] = {
+                        ...manager,
+                        designation: { ...manager.designation, si: e.target.value },
+                      };
+                      return { ...prev, managers: next };
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs text-slate-900"
+                />
+              </label>
+            </div>
+
+            <ImageUploadField
+              label="Manager Photo (Square)"
+              imageUrl={manager.photoUrl}
+              folder="managers"
+              onUpload={(dataUrl) => {
+                setConfig((prev) => {
+                  const next = [...prev.managers];
+                  next[idx] = { ...manager, photoUrl: dataUrl };
+                  return { ...prev, managers: next };
+                });
+                onNotify(`Uploaded photo for ${manager.name.en}`);
+              }}
+              onDelete={() => {
+                setConfig((prev) => {
+                  const next = [...prev.managers];
+                  next[idx] = { ...manager, photoUrl: '' };
+                  return { ...prev, managers: next };
+                });
+                onNotify('Manager photo removed');
+              }}
+              emptyHint="Upload a square portrait photo for this manager."
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};

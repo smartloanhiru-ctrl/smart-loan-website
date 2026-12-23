@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { Award, CheckCircle2, ExternalLink, FileText, ImagePlus, LayoutDashboard, Lock, LogOut, MapPin, Palette, Shield, ShieldCheck, Users, AlertTriangle, Cloud } from 'lucide-react';
 import { useSite } from '../../context/SiteContext';
 import { BrandLogo } from '../BrandLogo';
-import { BranchesAndContactTab, DirectorsTab, OffersAndNewsTab } from './AdminContentTabs';
+import { BranchesAndContactTab, DirectorsTab, ManagersTab, OffersAndNewsTab } from './AdminContentTabs';
 import { BrandAndThemeTab, SiteDetailsTab, UsersAndBackupTab } from './AdminSuperTabs';
 import { isSupabaseConfigured } from '../../lib/supabase';
 
-type DashboardTab = 'overview' | 'media' | 'branches' | 'directors' | 'site' | 'brand' | 'users';
+type DashboardTab = 'overview' | 'media' | 'branches' | 'directors' | 'managers' | 'site' | 'brand' | 'users';
 
 export const AdminDashboard: React.FC = () => {
   const { config, currentAdmin, logoutAdmin, closeAdminPortal } = useSite();
@@ -31,6 +31,7 @@ export const AdminDashboard: React.FC = () => {
     { id: 'media', label: 'Offers & News Photos', icon: ImagePlus, superOnly: false },
     { id: 'branches', label: 'Branches & Contact', icon: MapPin, superOnly: false },
     { id: 'directors', label: 'Board of Directors', icon: Award, superOnly: false },
+    { id: 'managers', label: 'Our Managers', icon: Users, superOnly: false },
     { id: 'site', label: 'Site Details & Loans', icon: FileText, superOnly: true },
     { id: 'brand', label: 'Colors, Fonts & Logo', icon: Palette, superOnly: true },
     { id: 'users', label: 'Admin Users & Backup', icon: Users, superOnly: true },
@@ -231,6 +232,10 @@ export const AdminDashboard: React.FC = () => {
 
           {activeTab === 'directors' && (
             <DirectorsTab isSuperAdmin={isSuperAdmin} onNotify={notify} />
+          )}
+
+          {activeTab === 'managers' && (
+            <ManagersTab isSuperAdmin={isSuperAdmin} onNotify={notify} />
           )}
 
           {(activeTab === 'site' || activeTab === 'brand' || activeTab === 'users') &&

@@ -72,6 +72,12 @@ export const UI_LABELS: Record<
       subheading: string;
       navLabel: string;
     };
+    managers: {
+      eyebrow: string;
+      heading: string;
+      subheading: string;
+      navLabel: string;
+    };
     contact: {
       eyebrow: string;
       heading: string;
@@ -171,6 +177,12 @@ export const UI_LABELS: Record<
       subheading: 'Meet the experienced leadership guiding SMART LOAN with integrity, transparency, and community trust.',
       navLabel: 'Board of Directors',
     },
+    managers: {
+      eyebrow: 'Management Team',
+      heading: 'Our Managers',
+      subheading: 'Dedicated branch, recovery, and operations managers serving our customers every day.',
+      navLabel: 'Our Managers',
+    },
     contact: {
       eyebrow: 'Get in Touch',
       heading: 'Request a Callback or Branch Visit',
@@ -269,6 +281,12 @@ export const UI_LABELS: Record<
       subheading: 'විනිවිදභාවය, විශ්වාසය සහ වගකීමෙන් යුතුව SMART LOAN මෙහෙයවන අධ්‍යක්ෂ මණ්ඩලය.',
       navLabel: 'අධ්‍යක්ෂ මණ්ඩලය',
     },
+    managers: {
+      eyebrow: 'කළමනාකාරීත්වය',
+      heading: 'අපගේ කළමනාකරුවන්',
+      subheading: 'ඔබට සුහදශීලී හා කාර්යක්ෂම සේවාවක් සපයන අපගේ ශාඛා, අයකිරීම් සහ මෙහෙයුම් කළමනාකරුවන්.',
+      navLabel: 'අපගේ කළමනාකරුවන්',
+    },
     contact: {
       eyebrow: 'සම්බන්ධ වන්න',
       heading: 'ඇමතුමක් හෝ ශාඛා හමුවක් ඉල්ලන්න',
@@ -366,6 +384,12 @@ export const UI_LABELS: Record<
       heading: 'எமது இயக்குநர்கள் குழு',
       subheading: 'நம்பிக்கை மற்றும் வெளிப்படைத்தன்மையுடன் SMART LOAN ஐ வழிநடத்தும் எமது இயக்குநர்கள்.',
       navLabel: 'இயக்குநர்கள் குழு',
+    },
+    managers: {
+      eyebrow: 'முகாமைத்துவ குழு',
+      heading: 'எமது மேலாளர்கள்',
+      subheading: 'கிளை, வசூல் மற்றும் செயல்பாட்டு சேவைகளை வழிநடத்தும் எமது அர்ப்பணிப்புள்ள மேலாளர்கள்.',
+      navLabel: 'எமது மேலாளர்கள்',
     },
     contact: {
       eyebrow: 'தொடர்பு கொள்ள',

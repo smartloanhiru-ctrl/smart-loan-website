@@ -109,6 +109,13 @@ export interface DirectorMember {
   photoUrl: string;
 }
 
+export interface ManagerMember {
+  id: string;
+  name: LocalizedText;
+  designation: LocalizedText;
+  photoUrl: string;
+}
+
 export interface VideoAdItem {
   id: string;
   title: LocalizedText;
@@ -176,6 +183,7 @@ export interface SiteConfig {
   news: NewsItem[];
   branches: BranchLocation[];
   directors: DirectorMember[];
+  managers: ManagerMember[];
   videoAds: VideoAdItem[];
   photoGallery: GalleryPhotoItem[];
   advertisingBanners: AdBannerItem[];
