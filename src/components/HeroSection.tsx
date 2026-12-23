@@ -143,13 +143,13 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Side: Desktop 3D Logo Stage + Loan Snapshot Card (Mobile: Snapshot Card only) */}
+        {/* Right Side: Desktop 3D Logo Stage */}
         <div className="lg:col-span-5 flex flex-col items-center gap-6">
           <div className="hidden w-full lg:flex lg:justify-center">
             <Logo3DShowcase darkStage={isDarkHero} />
           </div>
 
-          {config.hero.heroImageUrl ? (
+          {config.hero.heroImageUrl && (
             <div className="sl-card-radius w-full overflow-hidden border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
               <img
                 src={config.hero.heroImageUrl}
@@ -157,7 +157,12 @@ export const HeroSection: React.FC = () => {
                 className="sl-card-radius h-64 w-full object-cover"
               />
             </div>
-          ) : (
+          )}
+        </div>
+
+        {/* Loan Snapshot: full-width rectangle under the hero content */}
+        {!config.hero.heroImageUrl && (
+          <div className="lg:col-span-12">
             <div
               className={`sl-card-radius w-full p-6 shadow-xl ${
                 isDarkHero
@@ -196,7 +201,7 @@ export const HeroSection: React.FC = () => {
                 </span>
               </div>
 
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {config.loanProducts.slice(0, 2).map((product) => (
                   <a
                     key={product.id}
@@ -232,7 +237,7 @@ export const HeroSection: React.FC = () => {
                 ))}
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-3 pt-1">
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {config.hero.stats.map((stat) => (
                   <div
                     key={stat.id}
@@ -260,8 +265,8 @@ export const HeroSection: React.FC = () => {
                 ))}
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
