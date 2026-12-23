@@ -525,7 +525,7 @@ input[type='range'].sl-slider::-webkit-slider-thumb:hover {
 }
 
 /* Extra-large main logo at the top of the home page */
-.hero-big-logo { --big: min(86vw, 30rem); }
+.hero-big-logo { --big: min(74vw, 23rem); }
 .hero-big-logo .sl-3d-stage { width: var(--big); height: var(--big); }
 .hero-big-logo .sl-3d-stack { width: calc(var(--big) * 0.72); height: calc(var(--big) * 0.72); }
 .hero-big-logo .sl-3d-slice img { width: 100%; height: 100%; }
