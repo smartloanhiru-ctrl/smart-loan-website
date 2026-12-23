@@ -4,10 +4,6 @@ import { useSite } from '../context/SiteContext';
 import { SITE_TEMPLATES } from '../config/templates';
 import { Logo3DShowcase } from './Logo3DShowcase';
 
-const POPPINS_FONT = {
-  fontFamily: "'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif",
-};
-
 export const HeroSection: React.FC = () => {
   const { config, t } = useSite();
   const templateId = config.theme.templateId || 'royal-executive';
@@ -29,7 +25,6 @@ export const HeroSection: React.FC = () => {
     <span
       className="font-heading block text-5xl font-black uppercase leading-none tracking-tight sm:text-6xl xl:text-7xl"
       style={{
-        fontFamily: "'Outfit', sans-serif",
         backgroundImage: `linear-gradient(90deg, #ffffff 0%, #bae6fd 55%, ${secondaryAccent} 100%)`,
         WebkitBackgroundClip: 'text',
         backgroundClip: 'text',
@@ -39,10 +34,7 @@ export const HeroSection: React.FC = () => {
       {config.theme.brandName || 'SMART LOAN'}
     </span>
   ) : (
-    <span
-      className="sl-title-3d block text-5xl uppercase leading-none sm:text-6xl xl:text-7xl"
-      style={{ fontFamily: "'Outfit', sans-serif" }}
-    >
+    <span className="sl-title-3d block text-5xl uppercase leading-none sm:text-6xl xl:text-7xl">
       {config.theme.brandName || 'SMART LOAN'}
     </span>
   );
@@ -75,7 +67,6 @@ export const HeroSection: React.FC = () => {
                   ? 'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sky-200 backdrop-blur-sm'
                   : 'sl-hero-badge'
               }
-              style={POPPINS_FONT}
             >
               <ShieldCheck className={`h-4 w-4 ${isDarkHero ? 'text-sky-300' : 'text-pink-600'}`} />
               <span>{t(config.hero.badge)}</span>
@@ -86,7 +77,9 @@ export const HeroSection: React.FC = () => {
             className={`mt-4 text-2xl font-light leading-snug tracking-normal sm:text-3xl lg:text-[2.15rem] lg:leading-snug ${
               isDarkHero ? 'text-slate-100' : 'text-slate-800'
             }`}
-            style={POPPINS_FONT}
+            style={{
+              fontFamily: "'Poppins', 'Noto Sans Sinhala', 'Noto Sans Tamil', sans-serif",
+            }}
           >
             {t(config.hero.headline)}
           </h1>
@@ -95,7 +88,6 @@ export const HeroSection: React.FC = () => {
             className={`mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg lg:mx-0 ${
               isDarkHero ? 'text-slate-200' : 'text-slate-600'
             }`}
-            style={POPPINS_FONT}
           >
             {t(config.hero.subheadline)}
           </p>
@@ -106,11 +98,8 @@ export const HeroSection: React.FC = () => {
               className="sl-btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-md"
               style={
                 isDarkHero
-                  ? {
-                      ...POPPINS_FONT,
-                      background: `linear-gradient(90deg, ${accentColor}, ${secondaryAccent})`,
-                    }
-                  : POPPINS_FONT
+                  ? { background: `linear-gradient(90deg, ${accentColor}, ${secondaryAccent})` }
+                  : undefined
               }
             >
               <span>{t(config.hero.primaryCta)}</span>
@@ -124,7 +113,6 @@ export const HeroSection: React.FC = () => {
                   ? 'inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20'
                   : 'sl-btn-fusion inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-md'
               }
-              style={POPPINS_FONT}
             >
               <span>{t(config.hero.secondaryCta)}</span>
               <ArrowRight className="h-4 w-4" />
@@ -135,7 +123,6 @@ export const HeroSection: React.FC = () => {
             className={`mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium sm:text-sm lg:justify-start ${
               isDarkHero ? 'text-slate-300' : 'text-slate-600'
             }`}
-            style={POPPINS_FONT}
           >
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2
@@ -177,7 +164,6 @@ export const HeroSection: React.FC = () => {
                   ? 'border border-white/15 bg-white/10 text-white backdrop-blur-md'
                   : 'sl-card-editorial sl-card-fusion'
               }`}
-              style={POPPINS_FONT}
             >
               <div
                 className={`flex items-center justify-between border-b pb-4 ${
@@ -193,10 +179,9 @@ export const HeroSection: React.FC = () => {
                     Quick Loan Snapshot
                   </p>
                   <p
-                    className={`mt-0.5 text-lg font-medium ${
+                    className={`font-heading mt-0.5 text-lg font-bold ${
                       isDarkHero ? 'text-white' : 'text-slate-900'
                     }`}
-                    style={POPPINS_FONT}
                   >
                     Vehicle &amp; Business Finance
                   </p>
@@ -224,10 +209,9 @@ export const HeroSection: React.FC = () => {
                   >
                     <div className="flex items-center justify-between">
                       <span
-                        className={`font-medium ${
+                        className={`font-heading font-bold ${
                           isDarkHero ? 'text-white' : 'text-slate-900'
                         }`}
-                        style={POPPINS_FONT}
                       >
                         {t(product.title)}
                       </span>
@@ -259,10 +243,9 @@ export const HeroSection: React.FC = () => {
                     }`}
                   >
                     <div
-                      className={`text-lg font-semibold sm:text-xl ${
+                      className={`font-heading text-lg font-extrabold sm:text-xl ${
                         isDarkHero ? 'text-white' : 'text-blue-700'
                       }`}
-                      style={POPPINS_FONT}
                     >
                       {stat.value}
                     </div>
