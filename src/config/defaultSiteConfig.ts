@@ -574,6 +574,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       designation: { en: 'Designation', si: 'තනතුර', ta: 'பதவி' },
       photoUrl: './managers/manager-6.jpg',
     },
+    {
+      id: 'manager-7',
+      name: { en: 'Manager 07', si: 'කළමනාකරු 07', ta: 'மேலாளர் 07' },
+      designation: { en: 'Designation', si: 'තනතුර', ta: 'பதவி' },
+      photoUrl: './managers/manager-7.jpg',
+    },
   ],
   videoAds: [],
   photoGallery: [],

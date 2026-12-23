@@ -13,7 +13,7 @@ import {
   verifyPasswordHash,
 } from '../utils/authCrypto';
 
-const CONFIG_STORAGE_KEY = 'smartloan_site_config_v9';
+const CONFIG_STORAGE_KEY = 'smartloan_site_config_v10';
 const LANG_STORAGE_KEY = 'smartloan_lang_v1';
 const SESSION_STORAGE_KEY = 'smartloan_admin_session_v2';
 
@@ -68,10 +68,20 @@ function normalizeSiteConfig(
       parsed.directors && parsed.directors.length > 0
         ? parsed.directors
         : DEFAULT_SITE_CONFIG.directors,
-    managers:
-      parsed.managers && parsed.managers.length > 0
-        ? parsed.managers
-        : DEFAULT_SITE_CONFIG.managers,
+    managers: (() => {
+      if (!parsed.managers || parsed.managers.length === 0) {
+        return DEFAULT_SITE_CONFIG.managers;
+      }
+      const hasManager7 = parsed.managers.some((m) => m.id === 'manager-7');
+      const isOldDefaultSix =
+        parsed.managers.length === 6 &&
+        parsed.managers[5]?.id === 'manager-6' &&
+        parsed.managers[5]?.name?.en === 'Manager 06';
+      if (!hasManager7 && isOldDefaultSix) {
+        return [...parsed.managers, DEFAULT_SITE_CONFIG.managers[6]];
+      }
+      return parsed.managers;
+    })(),
     videoAds: Array.isArray(parsed.videoAds) ? parsed.videoAds : DEFAULT_SITE_CONFIG.videoAds,
     photoGallery: Array.isArray(parsed.photoGallery)
       ? parsed.photoGallery

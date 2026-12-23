@@ -14,9 +14,12 @@ export const ManagersSection: React.FC = () => {
       id="managers"
       className="sl-managers-bg relative overflow-hidden border-t border-slate-200/80 py-14 sm:py-16"
     >
-      {/* Simple subtle animated background orbs */}
+      {/* Simple subtle animated background orbs & floating hexagons */}
       <div className="sl-managers-orb sl-managers-orb-1" aria-hidden="true" />
       <div className="sl-managers-orb sl-managers-orb-2" aria-hidden="true" />
+      <div className="sl-bg-hex sl-bg-hex-1" aria-hidden="true" />
+      <div className="sl-bg-hex sl-bg-hex-2" aria-hidden="true" />
+      <div className="sl-bg-hex sl-bg-hex-3" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
@@ -36,39 +39,41 @@ export const ManagersSection: React.FC = () => {
           <p className="mt-2 text-xs text-slate-600 sm:text-sm">{labels.subheading}</p>
         </div>
 
-        {/* Compact square photo grid (6 across on desktop) */}
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:gap-5 lg:grid-cols-6">
+        {/* Centered close-up hexagon portrait cards */}
+        <div className="mt-10 flex flex-wrap justify-center gap-5 sm:gap-6">
           {config.managers.map((manager) => (
             <article
               key={manager.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white/90 shadow-sm backdrop-blur-xs transition duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-md"
+              className="group flex w-[calc(50%-0.75rem)] max-w-[168px] flex-col items-center text-center transition duration-300 hover:-translate-y-1.5 sm:w-[156px]"
             >
-              <div className="relative aspect-square w-full overflow-hidden bg-slate-100">
-                {manager.photoUrl ? (
-                  <img
-                    src={manager.photoUrl}
-                    alt={t(manager.name)}
-                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div
-                    className="flex h-full w-full items-center justify-center text-white/90"
-                    style={{
-                      background: `linear-gradient(135deg, ${config.theme.primaryColor}, ${config.theme.accentColor})`,
-                    }}
-                  >
-                    <User className="h-8 w-8 opacity-80" />
-                  </div>
-                )}
-                <div
-                  className="absolute inset-x-0 bottom-0 h-0.5"
-                  style={{
-                    background: `linear-gradient(90deg, ${config.theme.accentColor}, ${config.theme.secondaryAccent})`,
-                  }}
-                />
+              {/* Gradient Hexagon Border Frame */}
+              <div
+                className="sl-hex-frame p-[3px] shadow-md transition duration-300 group-hover:shadow-xl"
+                style={{
+                  background: `linear-gradient(135deg, ${config.theme.primaryColor}, ${config.theme.accentColor}, ${config.theme.secondaryAccent})`,
+                }}
+              >
+                <div className="sl-hex-inner bg-slate-100">
+                  {manager.photoUrl ? (
+                    <img
+                      src={manager.photoUrl}
+                      alt={t(manager.name)}
+                      className="sl-hex-photo-closeup h-full w-full object-cover transition duration-500"
+                    />
+                  ) : (
+                    <div
+                      className="flex h-full w-full items-center justify-center text-white/90"
+                      style={{
+                        background: `linear-gradient(135deg, ${config.theme.primaryColor}, ${config.theme.accentColor})`,
+                      }}
+                    >
+                      <User className="h-9 w-9 opacity-80" />
+                    </div>
+                  )}
+                </div>
               </div>
 
-              <div className="p-3 text-center">
+              <div className="mt-3 w-full px-1">
                 <h3 className="font-heading truncate text-sm font-bold text-slate-900">
                   {t(manager.name)}
                 </h3>
