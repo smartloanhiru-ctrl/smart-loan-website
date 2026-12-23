@@ -35,10 +35,9 @@ const CoinLogo: React.FC<{ src: string }> = ({ src }) => (
   </div>
 );
 
-export const OffersAndAbout: React.FC = () => {
+export const OffersSection: React.FC = () => {
   const { config, language, t } = useSite();
   const offerLabels = UI_LABELS[language].offers;
-  const aboutLabels = UI_LABELS[language].about;
   const activeOffers = config.offers.filter((o) => o.active);
 
   return (
@@ -99,9 +98,16 @@ export const OffersAndAbout: React.FC = () => {
           </div>
         </section>
       )}
+    </>
+  );
+};
 
-      {/* About, Mission & Vision */}
-      <section id="about" className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
+export const AboutSection: React.FC = () => {
+  const { config, language, t } = useSite();
+  const aboutLabels = UI_LABELS[language].about;
+
+  return (
+    <section id="about" className="border-t border-slate-200/80 bg-white py-16 sm:py-20">
         <style>{ABOUT_CSS}</style>
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div className="text-center">
@@ -146,6 +152,5 @@ export const OffersAndAbout: React.FC = () => {
           </div>
         </div>
       </section>
-    </>
   );
 };

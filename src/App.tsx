@@ -3,10 +3,10 @@ import { SiteProvider, useSite } from './context/SiteContext';
 import { SecurityBanner } from './components/SecurityBanner';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { ServicesSection } from './components/ServicesSection';
-import { OffersAndAbout } from './components/OffersAndAbout';
+import { ServicesSection, WhyChooseSection } from './components/ServicesSection';
+import { AboutSection, OffersSection } from './components/OffersAndAbout';
 import { NewsSection } from './components/NewsSection';
-import { BranchesAndContact } from './components/BranchesAndContact';
+import { BranchesSection, ContactSection } from './components/BranchesAndContact';
 import { DirectorsSection } from './components/DirectorsSection';
 import { Footer } from './components/Footer';
 import { AdminPortal } from './components/admin/AdminPortal';
@@ -24,11 +24,14 @@ const AppContent: React.FC = () => {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <ServicesSection />
-        <OffersAndAbout />
-        <NewsSection />
-        <BranchesAndContact />
+        <WhyChooseSection />
+        <AboutSection />
+        <BranchesSection />
         <DirectorsSection />
+        <ContactSection />
+        <ServicesSection />
+        <OffersSection />
+        <NewsSection />
       </main>
       <Footer />
     </div>

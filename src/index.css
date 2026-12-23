@@ -523,3 +523,13 @@ input[type='range'].sl-slider::-webkit-slider-thumb:hover {
   letter-spacing: normal;
   line-height: 1.4;
 }
+
+/* Extra-large main logo at the top of the home page */
+.hero-big-logo { --big: min(86vw, 30rem); }
+.hero-big-logo .sl-3d-stage { width: var(--big); height: var(--big); }
+.hero-big-logo .sl-3d-stack { width: calc(var(--big) * 0.72); height: calc(var(--big) * 0.72); }
+.hero-big-logo .sl-3d-slice img { width: 100%; height: 100%; }
+
+/* keep section tops clear of the sticky bar */
+section[id] { scroll-margin-top: 72px; }
+#home { scroll-margin-top: 0; }

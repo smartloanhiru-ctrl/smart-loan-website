@@ -42,22 +42,20 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className={`relative overflow-hidden py-14 sm:py-20 lg:py-24 ${
+      className={`relative overflow-hidden pb-14 pt-24 sm:pb-20 ${
         isDarkHero ? 'text-white' : 'sl-hero-white text-slate-900'
       }`}
       style={heroBackground ? { background: heroBackground } : undefined}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Side */}
-        <div className="lg:col-span-7 text-center lg:text-left">
-          {/* Mobile: Animated Logo උඩින්ම, ඊට යටින් SMART LOAN */}
-          <div className="mt-6 flex flex-col items-center gap-4 lg:hidden">
-            <Logo3DShowcase darkStage={isDarkHero} />
-            <div>{brandTitle}</div>
-          </div>
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-10 px-4 sm:px-6 lg:px-8">
+        {/* Main logo first, extra large */}
+        <div className="hero-big-logo">
+          <Logo3DShowcase darkStage={isDarkHero} />
+        </div>
 
-          {/* Desktop: SMART LOAN */}
-          <div className="mt-5 hidden lg:block">{brandTitle}</div>
+        {/* Left Side */}
+        <div className="w-full max-w-4xl text-center">
+          <div>{brandTitle}</div>
 
           {/* Badge under SMART LOAN */}
           <div className="mt-4">
@@ -85,14 +83,14 @@ export const HeroSection: React.FC = () => {
           </h1>
 
           <p
-            className={`mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg lg:mx-0 ${
+            className={`mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg  ${
               isDarkHero ? 'text-slate-200' : 'text-slate-600'
             }`}
           >
             {t(config.hero.subheadline)}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5 ">
             <a
               href="#services"
               className="sl-btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold shadow-md"
@@ -120,7 +118,7 @@ export const HeroSection: React.FC = () => {
           </div>
 
           <div
-            className={`mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium sm:text-sm lg:justify-start ${
+            className={`mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium sm:text-sm  ${
               isDarkHero ? 'text-slate-300' : 'text-slate-600'
             }`}
           >
@@ -143,14 +141,8 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Side: Desktop 3D Logo Stage */}
-        <div className="lg:col-span-5 flex flex-col items-center gap-6">
-          <div className="hidden w-full lg:flex lg:justify-center">
-            <Logo3DShowcase darkStage={isDarkHero} />
-          </div>
-
           {config.hero.heroImageUrl && (
-            <div className="sl-card-radius w-full overflow-hidden border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
+            <div className="sl-card-radius w-full max-w-2xl overflow-hidden border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
               <img
                 src={config.hero.heroImageUrl}
                 alt={config.theme.brandName}
@@ -158,11 +150,10 @@ export const HeroSection: React.FC = () => {
               />
             </div>
           )}
-        </div>
 
         {/* Loan Snapshot: full-width rectangle under the hero content */}
         {!config.hero.heroImageUrl && (
-          <div className="lg:col-span-12">
+          <div className="w-full">
             <div
               className={`sl-card-radius w-full p-6 shadow-xl ${
                 isDarkHero

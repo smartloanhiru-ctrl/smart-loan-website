@@ -8,7 +8,10 @@ function getLogoPath(): string {
   return `${base}logo.png`;
 }
 
-export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }) => {
+export const BrandLogo: React.FC<{ inverted?: boolean; bare?: boolean }> = ({
+  inverted = false,
+  bare = false,
+}) => {
   const { config } = useSite();
   const {
     brandName,
@@ -34,7 +37,7 @@ export const BrandLogo: React.FC<{ inverted?: boolean }> = ({ inverted = false }
           alt={brandName}
           onError={() => setImgFailed(true)}
           className={`h-9 w-auto max-w-[110px] shrink-0 object-contain rounded-md sm:h-11 sm:max-w-[170px] ${animClass} ${
-            inverted ? 'bg-white/95 px-2 py-1' : ''
+            inverted && !bare ? 'bg-white/95 px-2 py-1' : ''
           }`}
         />
         {showBrandTextWithLogo && (

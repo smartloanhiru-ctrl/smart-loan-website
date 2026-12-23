@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, Car, Check, Coins, FileCheck2, Home, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import { BadgeCheck, Briefcase, Car, Check, Coins, FileCheck2, Home, Timer, Users } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
 import { UI_LABELS } from '../config/uiLabels';
 import type { LoanProduct } from '../types/site';
@@ -150,11 +150,82 @@ const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
   return (
     <div className="why-wrap" onPointerMove={move} onPointerLeave={leave}>
-      <div className="why-card rounded-3xl p-7">
+      <div className="why-card rounded-3xl p-5">
         <span className="why-glow" aria-hidden="true" />
         {children}
       </div>
     </div>
+  );
+};
+
+/* Thick flowing lines behind the "why choose us" block */
+const LINES_CSS = `
+.wl-line { fill:none; stroke-linecap:round; stroke-dasharray: 420 180; animation: wl-flow linear infinite; }
+@keyframes wl-flow { to { stroke-dashoffset: -1200 } }
+.wl-sway { animation: wl-sway 9s ease-in-out infinite; }
+@keyframes wl-sway { 0%,100% { transform: translateY(-14px) } 50% { transform: translateY(14px) } }
+.why-thin, .why-thin h4, .why-thin p { font-family:'Poppins','Noto Sans Sinhala','Noto Sans Tamil',sans-serif; font-weight:300; letter-spacing:normal; }
+.why-btn { box-shadow: inset 0 3px 6px rgba(255,255,255,.45), inset 0 -6px 10px rgba(30,10,90,.4), 0 8px 0 -2px rgba(49,20,110,.6), 0 16px 22px -8px rgba(10,5,45,.8); }
+@media (prefers-reduced-motion: reduce) { .wl-line, .wl-sway { animation:none } }
+`;
+
+const LINES = [
+  { d: 'M-50 90 C 250 -10, 450 220, 720 120 S 1200 20, 1500 130', w: 26, c: '#38bdf8', o: 0.28, t: 9 },
+  { d: 'M-50 260 C 220 360, 520 140, 800 250 S 1220 380, 1500 230', w: 38, c: '#e879f9', o: 0.22, t: 13 },
+  { d: 'M-50 420 C 300 300, 560 500, 860 390 S 1250 300, 1500 420', w: 18, c: '#a5b4fc', o: 0.3, t: 11 },
+];
+
+export const WhyChooseSection: React.FC = () => {
+  const { config, language, t } = useSite();
+  const labels = UI_LABELS[language].services;
+  // first half of the title is small, second half large
+  const words = labels.whyTitle.split(' ');
+  const cut = Math.ceil(words.length / 2);
+
+  return (
+    <section
+      id="why"
+      className="why-thin relative overflow-hidden py-14 text-white sm:py-20"
+      style={{ background: 'linear-gradient(125deg, #172554 0%, #1d4ed8 35%, #5b21b6 70%, #3b0764 100%)' }}
+    >
+      <style>{WHY_CSS + LINES_CSS}</style>
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+        {LINES.map((l, i) => (
+          <g key={l.d} className="wl-sway" style={{ animationDelay: `${i * -3}s` }}>
+            <path d={l.d} fill="none" stroke={l.c} strokeOpacity={l.o / 2.5} strokeWidth={l.w} />
+            <path className="wl-line" d={l.d} stroke={l.c} strokeOpacity={l.o} strokeWidth={l.w} style={{ animationDuration: `${l.t}s` }} />
+          </g>
+        ))}
+      </svg>
+
+      <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="text-center">
+          <span className="block text-base uppercase tracking-[0.3em] text-sky-200 sm:text-xl">
+            {words.slice(0, cut).join(' ')}
+          </span>
+          <span className="mt-2 block text-4xl leading-snug sm:text-6xl sm:leading-snug">
+            {words.slice(cut).join(' ')}
+          </span>
+        </div>
+
+        <div className="mt-9 grid gap-6 md:grid-cols-3">
+          {config.about.whyChoose.map((item, idx) => {
+            const Icon = idx === 0 ? Timer : idx === 1 ? BadgeCheck : Users;
+            return (
+              <TiltCard key={item.id}>
+                <div className="text-center">
+                  <div className="why-pop why-icon why-btn mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-sky-300 via-blue-600 to-fuchsia-600">
+                    <Icon className="h-7 w-7" strokeWidth={1.6} />
+                  </div>
+                  <h4 className="why-pop mt-5 text-lg leading-snug">{t(item.title)}</h4>
+                  <p className="why-pop mt-2 text-sm leading-relaxed text-blue-50">{t(item.desc)}</p>
+                </div>
+              </TiltCard>
+            );
+          })}
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -168,7 +239,7 @@ export const ServicesSection: React.FC = () => {
   };
 
   return (
-    <section id="services" className="relative border-t border-slate-200/80 bg-white pt-16 sm:pt-20">
+    <section id="services" className="relative border-t border-slate-200/80 bg-white py-16 sm:py-20">
       <FinanceBackdrop />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl rounded-[40px] px-2 text-center [background:radial-gradient(closest-side,rgba(255,255,255,0.95),rgba(255,255,255,0.7)_60%,transparent)]">
@@ -265,38 +336,6 @@ export const ServicesSection: React.FC = () => {
 
       </div>
 
-      {/* Why Choose Smart Loan */}
-      <div
-        className="relative mt-16 overflow-hidden py-16 text-white sm:py-20"
-        style={{ background: 'linear-gradient(125deg, #172554 0%, #1d4ed8 35%, #5b21b6 70%, #3b0764 100%)' }}
-      >
-        <style>{WHY_CSS}</style>
-        <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-sky-400/40 blur-3xl" aria-hidden="true" />
-        <div className="absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-fuchsia-500/35 blur-3xl" aria-hidden="true" />
-        <div className="absolute -right-24 top-1/4 h-80 w-80 rounded-full bg-violet-400/40 blur-3xl" aria-hidden="true" />
-
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h3 className="font-heading text-center text-2xl font-extrabold text-white drop-shadow sm:text-4xl">
-            {labels.whyTitle}
-          </h3>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {config.about.whyChoose.map((item, idx) => {
-              const Icon = idx === 0 ? Zap : idx === 1 ? ShieldCheck : Sparkles;
-              return (
-                <TiltCard key={item.id}>
-                  <div className="why-pop why-icon inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-purple-600 text-white shadow-lg shadow-purple-950/50">
-                    <Icon className="h-7 w-7" />
-                  </div>
-                  <h4 className="why-pop font-heading mt-5 text-xl font-bold text-white">{t(item.title)}</h4>
-                  <p className="why-pop mt-2 text-sm font-medium leading-relaxed text-blue-50 sm:text-base">
-                    {t(item.desc)}
-                  </p>
-                </TiltCard>
-              );
-            })}
-          </div>
-        </div>
-      </div>
     </section>
   );
 };

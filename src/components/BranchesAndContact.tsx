@@ -109,41 +109,12 @@ const PhoneNetwork: React.FC<{ names: string[] }> = ({ names }) => (
   </svg>
 );
 
-export const BranchesAndContact: React.FC = () => {
-  const { config, language, t, selectedLoanNote, setSelectedLoanNote } = useSite();
+export const BranchesSection: React.FC = () => {
+  const { config, language, t } = useSite();
   const branchLabels = UI_LABELS[language].branches;
-  const contactLabels = UI_LABELS[language].contact;
-
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [preferredBranch, setPreferredBranch] = useState(config.branches[0]?.id || '');
-  const [loanNote, setLoanNote] = useState('');
-  const [message, setMessage] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    if (selectedLoanNote) {
-      setLoanNote(selectedLoanNote);
-    }
-  }, [selectedLoanNote]);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const selectedBranchObj = config.branches.find((b) => b.id === preferredBranch);
-  const whatsappText = encodeURIComponent(
-    `Hello SMART LOAN,\nName: ${name}\nPhone: ${phone}\nPreferred Branch: ${
-      selectedBranchObj ? t(selectedBranchObj.name) : ''
-    }${loanNote ? `\nLoan Plan: ${loanNote}` : ''}\nMessage: ${message}`
-  );
 
   return (
-    <>
-      {/* Branches */}
-      <section id="branches" className="br-bg relative overflow-hidden py-16 sm:py-20">
+    <section id="branches" className="br-bg relative overflow-hidden py-16 sm:py-20">
         <style>{BRANCH_CSS}</style>
         {[0, 4, 8].map((d) => (
           <span key={d} className="br-ring" style={{ animationDelay: `${d}s` }} aria-hidden="true" />
@@ -235,9 +206,41 @@ export const BranchesAndContact: React.FC = () => {
           </div>
         </div>
       </section>
+  );
+};
 
-      {/* Contact & Inquiry Form */}
-      <section id="contact" className="py-16 sm:py-20">
+export const ContactSection: React.FC = () => {
+  const { config, language, t, selectedLoanNote, setSelectedLoanNote } = useSite();
+  const contactLabels = UI_LABELS[language].contact;
+
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [preferredBranch, setPreferredBranch] = useState(config.branches[0]?.id || '');
+  const [loanNote, setLoanNote] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (selectedLoanNote) {
+      setLoanNote(selectedLoanNote);
+    }
+  }, [selectedLoanNote]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const selectedBranchObj = config.branches.find((b) => b.id === preferredBranch);
+  const whatsappText = encodeURIComponent(
+    `Hello SMART LOAN,\nName: ${name}\nPhone: ${phone}\nPreferred Branch: ${
+      selectedBranchObj ? t(selectedBranchObj.name) : ''
+    }${loanNote ? `\nLoan Plan: ${loanNote}` : ''}\nMessage: ${message}`
+  );
+
+  return (
+    <section id="contact" className="py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left Info */}
@@ -486,6 +489,5 @@ export const BranchesAndContact: React.FC = () => {
           </div>
         </div>
       </section>
-    </>
   );
 };
