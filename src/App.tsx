@@ -9,6 +9,7 @@ import { NewsSection } from './components/NewsSection';
 import { BranchesSection, ContactSection } from './components/BranchesAndContact';
 import { DirectorsSection } from './components/DirectorsSection';
 import { ManagersSection } from './components/ManagersSection';
+import { SnowEffect } from './components/SnowEffect';
 import { Footer } from './components/Footer';
 import { AdminPortal } from './components/admin/AdminPortal';
 
@@ -21,6 +22,7 @@ const AppContent: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <SnowEffect />
       <SecurityBanner />
       <Header />
       <main className="flex-1">

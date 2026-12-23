@@ -41,6 +41,7 @@ export interface ThemeConfig {
   borderRadius: RadiusStyle;
   logoDataUrl: string;
   animateLogo: boolean;
+  christmasSnow?: boolean;
   showBrandTextWithLogo: boolean;
 }
 

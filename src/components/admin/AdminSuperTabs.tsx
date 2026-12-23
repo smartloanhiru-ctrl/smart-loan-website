@@ -373,6 +373,25 @@ export const BrandAndThemeTab: React.FC<{ onNotify: (msg: string) => void }> = (
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+        <label className="flex cursor-pointer items-center gap-3 text-sm font-bold text-slate-900">
+          <input
+            type="checkbox"
+            checked={Boolean(config.theme.christmasSnow)}
+            onChange={(e) => {
+              const on = e.target.checked;
+              setConfig((prev) => ({
+                ...prev,
+                theme: { ...prev.theme, christmasSnow: on },
+              }));
+              onNotify(on ? 'Christmas snow turned on' : 'Christmas snow turned off');
+            }}
+            className="h-4 w-4"
+          />
+          <span>❄️ Christmas snow theme</span>
+        </label>
+        <p className="mt-1.5 text-xs text-slate-500">Shows falling snow on the public website.</p>
+      </div>
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
         <div>
           <h2 className="font-heading text-lg font-extrabold text-slate-900">
