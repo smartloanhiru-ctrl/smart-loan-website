@@ -1,8 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { SiteConfig } from '../types/site';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
+const rawUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim();
+const rawAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim();
+
+const supabaseUrl = /^https?:\/\/[^\s"'`]+$/i.test(rawUrl)
+  ? rawUrl.replace(/\/+$/, '')
+  : '';
+const supabaseAnonKey = rawAnonKey;
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
@@ -59,11 +64,6 @@ function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
-/**
- * Uploads a file directly to the Supabase Storage bucket (so only a short
- * public URL is stored in site_config, instead of a huge base64 string).
- * Returns null if Supabase isn't configured or the upload failed.
- */
 export async function uploadImageToSupabase(
   file: File,
   folder: string = 'uploads'
@@ -94,13 +94,6 @@ export async function uploadImageToSupabase(
   }
 }
 
-/**
- * Tries to upload the image to Supabase Storage first (best, keeps the
- * database small and photos visible to every visitor). If Supabase isn't
- * configured or the upload fails for any reason (missing bucket, no
- * internet, etc.), it safely falls back to a local base64 data URL so the
- * photo still shows up for the admin instead of silently disappearing.
- */
 export async function uploadImageSmart(
   file: File,
   folder: string = 'uploads'
