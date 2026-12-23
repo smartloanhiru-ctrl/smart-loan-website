@@ -86,6 +86,29 @@ const NetworkMap: React.FC = () => (
   </svg>
 );
 
+/* Phone version of the network: head office on top, other branches below */
+const PhoneNetwork: React.FC<{ names: string[] }> = ({ names }) => (
+  <svg className="mx-auto mt-6 block w-full max-w-md lg:hidden" viewBox="0 0 360 160" fill="none" aria-hidden="true">
+    {['M180 34 Q70 50 60 118', 'M180 34 L180 118', 'M180 34 Q290 50 300 118'].map((d, i) => (
+      <g key={d}>
+        <path className="br-dash" d={d} stroke="#4f46e5" strokeWidth="2.5" strokeLinecap="round" />
+        <circle className="br-travel" r="5.5" fill="#c026d3">
+          <animateMotion dur={`${2.2 + i * 0.4}s`} repeatCount="indefinite" path={d} />
+        </circle>
+      </g>
+    ))}
+    {[[180, 34], [60, 118], [180, 118], [300, 118]].map(([x, y], i) => (
+      <g key={i}>
+        <circle className="br-node" cx={x} cy={y} r="9" fill="#6366f1" style={{ animationDelay: `${i * 0.5}s` }} />
+        <circle cx={x} cy={y} r={i === 0 ? 12 : 9} fill="#4f46e5" stroke="#fff" strokeWidth="3" />
+        <text x={x} y={i === 0 ? 14 : y + 30} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1e1b4b">
+          {names[i]}
+        </text>
+      </g>
+    ))}
+  </svg>
+);
+
 export const BranchesAndContact: React.FC = () => {
   const { config, language, t, selectedLoanNote, setSelectedLoanNote } = useSite();
   const branchLabels = UI_LABELS[language].branches;
@@ -142,7 +165,13 @@ export const BranchesAndContact: React.FC = () => {
             <p className="mt-3 text-sm font-medium text-slate-700 sm:text-base">{branchLabels.subheading}</p>
           </div>
 
-          {config.branches.length === 4 && <NetworkMap />}
+          {config.branches.length === 4 && (
+            <>
+              <NetworkMap />
+              {/* first word of each branch name, e.g. "Gampaha" */}
+              <PhoneNetwork names={config.branches.map((b) => t(b.name).split(' ')[0])} />
+            </>
+          )}
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:mt-2 lg:grid-cols-4">
             {config.branches.map((branch, index) => (

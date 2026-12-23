@@ -35,10 +35,10 @@ const FINANCE_CSS = `
 `;
 
 const COINS = [
-  { text: 'Rs', pos: 'left-[6%] top-16', size: 'h-16 w-16 text-xl', from: '#7e22ce', to: '#db2777', delay: '0s' },
-  { text: '%', pos: 'left-[15%] top-64', size: 'h-11 w-11 text-lg', from: '#1d4ed8', to: '#38bdf8', delay: '-2s' },
-  { text: 'Rs', pos: 'right-[7%] top-24', size: 'h-14 w-14 text-lg', from: '#1d4ed8', to: '#7e22ce', delay: '-3s' },
-  { text: '%', pos: 'right-[16%] top-72', size: 'h-12 w-12 text-xl', from: '#db2777', to: '#f472b6', delay: '-1s' },
+  { text: 'Rs', pos: 'left-1 top-2 md:left-[6%] md:top-16', size: 'h-16 w-16 text-xl', from: '#7e22ce', to: '#db2777', delay: '0s' },
+  { text: '%', pos: 'left-1 top-64 md:left-[15%]', size: 'h-11 w-11 text-lg', from: '#1d4ed8', to: '#38bdf8', delay: '-2s' },
+  { text: 'Rs', pos: 'right-1 top-4 md:right-[7%] md:top-24', size: 'h-14 w-14 text-lg', from: '#1d4ed8', to: '#7e22ce', delay: '-3s' },
+  { text: '%', pos: 'right-1 top-60 md:right-[16%] md:top-72', size: 'h-12 w-12 text-xl', from: '#db2777', to: '#f472b6', delay: '-1s' },
 ];
 
 const FinanceBackdrop: React.FC = () => (
@@ -72,7 +72,7 @@ const FinanceBackdrop: React.FC = () => (
     </svg>
 
     {['left-4', 'right-4'].map((side) => (
-      <svg key={side} className={`absolute bottom-6 hidden h-44 w-56 lg:block ${side}`} viewBox="0 0 224 176">
+      <svg key={side} className={`absolute bottom-6 h-20 w-24 lg:h-44 lg:w-56 ${side}`} viewBox="0 0 224 176">
         {[50, 78, 68, 112, 150].map((h, i) => (
           <rect
             key={i}
@@ -93,7 +93,7 @@ const FinanceBackdrop: React.FC = () => (
     {COINS.map((c, i) => (
       <span
         key={i}
-        className={`fin-coin hidden items-center justify-center md:flex ${c.pos} ${c.size}`}
+        className={`fin-coin flex items-center justify-center max-md:[scale:.65] ${c.pos} ${c.size}`}
         style={{ background: `linear-gradient(135deg, ${c.from}, ${c.to})`, animationDelay: c.delay }}
       >
         {c.text}
@@ -118,7 +118,16 @@ const WHY_CSS = `
 .why-pop { transition: transform .25s ease; }
 .why-card:hover .why-pop { transform: translateZ(38px); }
 .why-card:hover .why-icon { transform: translateZ(60px) rotate(-8deg) scale(1.12); }
-@media (prefers-reduced-motion: reduce) { .why-card { transform:none !important } }
+@keyframes why-sway { 0%,100% { transform: rotateX(5deg) rotateY(-7deg) translateY(0) } 50% { transform: rotateX(-4deg) rotateY(7deg) translateY(-8px) } }
+@keyframes why-sweep { 0%,100% { background-position: 0% 0% } 50% { background-position: 100% 100% } }
+@media (hover: none) {
+  .why-card { animation: why-sway 5s ease-in-out infinite; }
+  .why-wrap:nth-child(2) .why-card { animation-delay: -1.7s; }
+  .why-wrap:nth-child(3) .why-card { animation-delay: -3.4s; }
+  .why-glow { opacity:1; background: linear-gradient(135deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+    background-size: 300% 300%; animation: why-sweep 6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .why-card { transform:none !important; animation:none } .why-glow { animation:none } }
 `;
 
 const TiltCard: React.FC<{ children: React.ReactNode }> = ({ children }) => {
