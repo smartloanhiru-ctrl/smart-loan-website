@@ -35,10 +35,10 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { href: '#home', label: labels.home },
+    { href: '#services', label: labels.services },
     { href: '#about', label: labels.about },
     { href: '#branches', label: labels.branches },
     { href: '#contact', label: labels.contact },
-    { href: '#services', label: labels.services },
     { href: '#news', label: labels.news },
   ];
 

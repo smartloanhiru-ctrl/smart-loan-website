@@ -25,12 +25,12 @@ const AppContent: React.FC = () => {
       <Header />
       <main className="flex-1">
         <HeroSection />
+        <ServicesSection />
         <WhyChooseSection />
         <AboutSection />
         <BranchesSection />
-        <DirectorsSection />
         <ContactSection />
-        <ServicesSection />
+        <DirectorsSection />
         <OffersSection />
         <NewsSection />
         <ManagersSection />
